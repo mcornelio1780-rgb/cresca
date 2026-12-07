@@ -120,6 +120,7 @@ body.locked .top,body.locked .lay{visibility:hidden}
     <button data-tab="portfolio" data-u="tPortfolio"></button>
     <button data-tab="partners" data-u="tPartners"></button>
     <button data-tab="pitch" data-u="tPitch"></button>
+    <button data-tab="escala">Escala</button>
     <button data-tab="settings" data-u="tSettings"></button>
   </nav>
   <main id="main"></main>
@@ -283,11 +284,14 @@ function bindSettings(){const g=id=>document.getElementById(id);
   document.querySelectorAll("[data-vc]").forEach(e=>e.onchange=()=>{C.verticals[+e.dataset.vc].color=e.value;touch();});
   document.querySelectorAll("[data-vl]").forEach(e=>e.onchange=()=>{C.verticals[+e.dataset.vl].label[e.dataset.l]=e.value;touch();});
   g("s_imp").onchange=()=>{const f=g("s_imp").files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(j.portfolio){C=j;touch();render();}}catch(e){alert("JSON");}};r.readAsText(f);};}
+/* ---------- escala ---------- */
+function viewEscala(){const L={es:["Programa Escala","Empresas y accesos al portal, sesiones con Zoom y grabaciones, anuncios y certificados. Usa el mismo token de GitHub de Ajustes; los cambios se guardan con «Guardar y publicar» dentro de esta pestaña.","Abrir en una pestaña aparte"],en:["Escala program","Companies and portal access, sessions with Zoom and recordings, announcements and certificates. It uses the same GitHub token as Settings; save changes with “Save and publish” inside this tab.","Open in a new tab"],pt:["Programa Escala","Empresas e acessos ao portal, sessões com Zoom e gravações, avisos e certificados. Usa o mesmo token do GitHub de Ajustes; salve com «Guardar y publicar» nesta aba.","Abrir em outra aba"],fr:["Programme Escala","Entreprises et accès au portail, sessions avec Zoom et enregistrements, annonces et certificats. Utilise le même jeton GitHub que Réglages ; enregistrez avec « Guardar y publicar » dans cet onglet.","Ouvrir dans un nouvel onglet"]}[UL]||[];
+  return `<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap"><div><h1 style="font-size:28px">${L[0]}</h1><p style="color:var(--muted);max-width:760px">${L[1]}</p></div><a class="btn" href="escala/admin.html" target="_blank" rel="noopener">${L[2]} ↗</a></div><iframe src="escala/admin.html?embed=1" title="${L[0]}" style="width:100%;height:calc(100vh - 210px);min-height:640px;border:1px solid var(--line);border-radius:18px;margin-top:14px;background:var(--bg)"></iframe>`;}
 /* ---------- render ---------- */
 function render(){document.documentElement.lang=UL;document.querySelectorAll("[data-u]").forEach(e=>e.textContent=u(e.dataset.u));document.getElementById("themeBtn").textContent="◐ "+u("theme");
   document.querySelectorAll("[data-ul]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ul===UL)));
   document.querySelectorAll("[data-tab]").forEach(b=>{if(b.dataset.tab===TAB)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
-  const m=document.getElementById("main");m.innerHTML={portfolio:viewPortfolio,partners:viewPartners,pitch:viewPitch,settings:viewSettings}[TAB]();
+  const m=document.getElementById("main");m.innerHTML=({portfolio:viewPortfolio,partners:viewPartners,pitch:viewPitch,settings:viewSettings,escala:viewEscala}[TAB]||viewPortfolio)();
   if(TAB==="settings")bindSettings();if(TAB==="pitch")drawThumbs();status();}
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");if(b){const a=b.dataset.act,i=+b.dataset.i;
   if(a==="padd")editProject(-1);if(a==="pedit")editProject(i);

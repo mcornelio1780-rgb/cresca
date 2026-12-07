@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /panel.html
+Disallow: /escala/admin.html
+Disallow: /escala/portal.html
+Disallow: /escala/perfil.html
+
+Sitemap: https://cresca-ventures.vercel.app/sitemap.xml
