@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mensajes de Captación · Escala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/escala.css">
+<style>
+.layout{display:grid;grid-template-columns:380px minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:950px){.layout{grid-template-columns:1fr}}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:inherit;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer;min-height:40px}
+.seg button.on{background:var(--lima);color:var(--noche);border-color:var(--lima)}
+.msg{white-space:pre-wrap;font-size:15px;line-height:1.55;background:rgba(37,211,102,.08);border:1px solid var(--line);border-radius:14px;padding:14px}
+.msg.li{background:rgba(91,124,255,.08)}
+.count{font-family:"JetBrains Mono",monospace;font-size:12px}
+.check li{margin:6px 0 6px 18px}
+.cad td:first-child{font-family:"JetBrains Mono",monospace;white-space:nowrap}
+</style>
+</head>
+<body>
+<main class="tool"><div class="wrap">
+  <span class="eyebrow">Herramienta 3 · Paso C · Captación</span>
+  <h1 style="margin:10px 0 12px">Mensajes de Captación: LinkedIn y WhatsApp</h1>
+  <p class="lead">Elige el canal y la situación, completa los datos y obtén 3 versiones listas para enviar. Incluye la cadencia de 14 días y la lista para dejar tu perfil de LinkedIn y tu WhatsApp Business listos para vender.</p>
+
+  <div class="layout" style="margin-top:22px">
+    <div class="card">
+      <label>Canal</label><div class="seg" id="canal"><button data-v="wa" class="on">WhatsApp</button><button data-v="li">LinkedIn</button></div>
+      <label style="margin-top:14px">Situación</label><div class="seg" id="sit"></div>
+      <div style="margin-top:14px"><label for="yo">Tu nombre</label><input id="yo" placeholder="Ej.: Michell"></div>
+      <div style="margin-top:10px"><label for="empresa">Tu empresa</label><input id="empresa" placeholder="Ej.: Cresca"></div>
+      <div style="margin-top:10px"><label for="nombre">Nombre del contacto</label><input id="nombre" placeholder="Ej.: Carla"></div>
+      <div style="margin-top:10px"><label for="suEmpresa">Empresa del contacto</label><input id="suEmpresa" placeholder="Ej.: Inversiones Andinas"></div>
+      <div style="margin-top:10px"><label for="dato">Algo específico de su empresa</label><input id="dato" placeholder="Ej.: abrieron un nuevo local en Arequipa"></div>
+      <div style="margin-top:10px"><label for="problema">Problema que resuelves</label><input id="problema" placeholder="Ej.: ventas que dependen del dueño"></div>
+      <div style="margin-top:10px"><label for="resultado">Resultado que logras (sin exagerar)</label><input id="resultado" placeholder="Ej.: un proceso de venta que el equipo usa solo"></div>
+      <div style="margin-top:10px"><label for="referido">Quién los refiere (si aplica)</label><input id="referido" placeholder="Ej.: Jorge Ruiz"></div>
+    </div>
+    <div>
+      <div id="out" class="grid"></div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:26px">
+    <div class="card"><h3>Cadencia de 14 días</h3>
+      <table class="cad"><tbody>
+        <tr><td>Día 1</td><td>LinkedIn: solicitud de conexión sin vender, con un detalle de su empresa.</td></tr>
+        <tr><td>Día 3</td><td>LinkedIn: comenta con valor una publicación suya o de su empresa.</td></tr>
+        <tr><td>Día 4</td><td>Primer mensaje: una pregunta sobre su problema, no tu producto.</td></tr>
+        <tr><td>Día 7</td><td>Comparte un caso o recurso útil (este diagnóstico, un artículo).</td></tr>
+        <tr><td>Día 10</td><td>WhatsApp (si ya dio su número) o email: propuesta de 20 minutos con 2 horarios.</td></tr>
+        <tr><td>Día 14</td><td>Cierre amable: «¿Lo dejamos para más adelante?» Anota la fecha de retomar.</td></tr>
+      </tbody></table>
+      <p class="small" style="margin-top:8px">Meta sugerida: 20 conversaciones nuevas por semana para llegar a 4 o 5 reuniones. Ajusta con tus datos.</p>
+    </div>
+    <div class="card"><h3>Checklist de perfiles</h3>
+      <b>LinkedIn</b>
+      <ul class="check"><li>Foto profesional y portada con lo que resuelves.</li><li>Titular: a quién ayudas y en qué, no solo tu cargo.</li><li>Acerca de: problema, método, resultado y cómo contactarte.</li><li>Sección destacada con un caso o recurso descargable.</li><li>3 publicaciones por semana y 15 minutos diarios comentando.</li></ul>
+      <b>WhatsApp Business</b>
+      <ul class="check"><li>Perfil completo: horario, dirección, web y descripción.</li><li>Catálogo con tus 3 a 5 ofertas principales y precios o rangos.</li><li>Mensaje de bienvenida y de ausencia configurados.</li><li>Respuestas rápidas para las 10 preguntas frecuentes (usa la biblioteca de prompts).</li><li>Etiquetas por etapa: nuevo, en conversación, propuesta, cliente, retomar.</li></ul>
+    </div>
+  </div>
+</div></main>
+<script src="../assets/escala.js"></script>
+<script>
+{
+const E = ESCALA; E.header("Mensajes");
+const SITS = { primer:"Primer contacto", referido:"Por referido", seguimiento:"Seguimiento de propuesta", reactivar:"Reactivar cliente", reunion:"Confirmar reunión" };
+document.getElementById("sit").innerHTML = Object.entries(SITS).map(([k,l],i) => '<button data-v="'+k+'"'+(i===0?' class="on"':'')+'>'+l+'</button>').join("");
+const F = ["yo","empresa","nombre","suEmpresa","dato","problema","resultado","referido"], SAVE = "escala_mensajes";
+const sv = E.store(SAVE) || {}; const ses = E.empresa();
+F.forEach(id => document.getElementById(id).value = sv[id] || (id === "empresa" && ses ? ses.empresa : ""));
+let canal = "wa", sit = "primer";
+const g = id => document.getElementById(id).value.trim();
+function T(){
+  const yo = g("yo")||"[tu nombre]", emp = g("empresa")||"[tu empresa]", n = g("nombre")||"[nombre]", se = g("suEmpresa")||"[su empresa]",
+    dato = g("dato")||"[algo específico de su empresa]", pr = g("problema")||"[problema que resuelves]", res = g("resultado")||"[resultado]", ref = g("referido")||"[quien refiere]";
+  const W = {
+    primer:[`Hola ${n}, soy ${yo} de ${emp} 👋\nVi que ${dato}. ¡Felicitaciones!\nTrabajo con empresas como ${se} en ${pr}. ¿Es algo que hoy les preocupa o lo tienen resuelto?`,
+      `Hola ${n}, ${yo} por aquí (${emp}).\nUna pregunta corta: en ${se}, ¿cómo están manejando ${pr}?\nPregunto porque estamos ayudando a empresas parecidas a lograr ${res}. Si te sirve, te cuento en 15 minutos.`,
+      `Hola ${n} 🙂 Te escribo porque ${dato} y suele venir con un reto: ${pr}.\n¿Te comparto un diagnóstico gratuito de 10 minutos que usamos con nuestros clientes?`],
+    referido:[`Hola ${n}, soy ${yo} de ${emp}. ${ref} me pasó tu contacto y me dijo que podía servirte conversar sobre ${pr}.\n¿Tienes 20 minutos esta semana? Puedo el martes o el jueves por la tarde.`,
+      `Hola ${n} 👋 ${ref} me habló muy bien de ${se}. Me comentó que están trabajando en ${pr}. Nosotros ayudamos justo en eso: ${res}.\n¿Te parece si coordinamos una llamada corta?`,
+      `${n}, un gusto. Te escribo de parte de ${ref}. No quiero quitarte tiempo: ¿te sirve si te envío por aquí un resumen de 3 líneas de cómo trabajamos ${pr}?`],
+    seguimiento:[`Hola ${n}, ¿cómo vas? Te escribo por la propuesta que te envié. ¿Pudiste revisarla con tu equipo? Si hay algo que ajustar, lo vemos.`,
+      `Hola ${n} 👋 Me quedé pensando en lo que conversamos sobre ${pr}. Te comparto una idea adicional: [IDEA O CASO]. ¿Seguimos con la propuesta o prefieres que la ajustemos?`,
+      `${n}, último mensaje para no llenarte el chat 🙂 ¿Lo dejamos para más adelante? Si me dices en qué mes conviene retomarlo, te escribo en esa fecha.`],
+    reactivar:[`Hola ${n}, ¡tanto tiempo! Soy ${yo} de ${emp}. Estamos ayudando a clientes como ${se} con ${pr}. ¿Cómo les está yendo con eso este año?`,
+      `Hola ${n} 👋 Pensé en ${se} porque lanzamos algo nuevo: ${res}. Como ya trabajamos juntos, te lo cuento primero. ¿Te llamo 10 minutos esta semana?`,
+      `${n}, una pregunta rápida: del 1 al 10, ¿qué tan resuelto tienen hoy ${pr}? Si es menos de 7, tengo una idea que te puede servir.`],
+    reunion:[`Hola ${n} 👋 Te confirmo nuestra reunión de mañana a las [HORA]. Te dejo el enlace: [ENLACE]. Si te parece, empezamos por cómo están manejando ${pr}.`,
+      `Hola ${n}, quedamos el [DÍA] a las [HORA]. Para aprovechar el tiempo, ¿me cuentas en una línea qué te gustaría resolver primero?`,
+      `${n}, ¡nos vemos en 1 hora! Aquí el enlace: [ENLACE]. Cualquier cambio, me avisas por aquí.`]
+  };
+  const L = {
+    primer:[`Hola ${n}, vi que ${dato}. Trabajo con empresas como ${se} en ${pr}. Me encantaría sumarte a mi red.`,
+      `${n}, sigo lo que hace ${se} y me gustó que ${dato}. Ayudo a líderes de empresas con ${pr}. ¿Conectamos?`,
+      `Hola ${n}, conecto con líderes que están creciendo su empresa. Lo de ${dato} me pareció muy interesante. ¡Saludos!`],
+    referido:[`Hola ${n}, ${ref} me sugirió conectar contigo por ${pr}. ¿Conectamos y coordinamos una llamada corta?`,
+      `${n}, ${ref} me habló de ${se}. Ayudo justo en ${pr}. Me gustaría conocerte.`,
+      `Hola ${n}, vengo de parte de ${ref}. Me comentó que podría ser útil una conversación sobre ${pr}.`],
+    seguimiento:[`Hola ${n}, ¿pudiste revisar la propuesta? Si quieres, la vemos juntos en 15 minutos.`,
+      `${n}, te comparto un caso que puede ayudarte a decidir sobre ${pr}: [ENLACE]. ¿Lo conversamos?`,
+      `Hola ${n}, ¿lo dejamos para más adelante? Dime en qué mes retomamos y te escribo.`],
+    reactivar:[`Hola ${n}, ¡tanto tiempo! ¿Cómo les va con ${pr} este año? Tenemos algo nuevo que te puede interesar.`,
+      `${n}, me acordé de ${se}. Estamos logrando ${res} con empresas similares. ¿Conversamos?`,
+      `Hola ${n}, una pregunta: ¿${pr} sigue siendo prioridad en ${se}? Tengo una idea concreta.`],
+    reunion:[`Hola ${n}, te confirmo nuestra reunión del [DÍA] a las [HORA]. Enlace: [ENLACE].`,
+      `${n}, nos vemos el [DÍA]. ¿Qué te gustaría resolver primero?`,
+      `Hola ${n}, ¡en 1 hora nos vemos! Enlace: [ENLACE].`]
+  };
+  return (canal === "wa" ? W : L)[sit];
+}
+function render(){
+  const o = {}; F.forEach(id => o[id] = document.getElementById(id).value); E.store(SAVE, o);
+  const lim = canal === "li" && sit === "primer" ? 300 : null;
+  document.getElementById("out").innerHTML = T().map((t,i) => '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><b>Versión '+(i+1)+'</b><span class="count" style="color:'+(lim && t.length>lim?"var(--naranja)":"var(--muted)")+'">'+t.length+(lim?" / "+lim+" caracteres (límite de nota de conexión)":" caracteres")+'</span></div><div class="msg '+(canal==="li"?"li":"")+'">'+E.esc(t)+'</div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-lima" data-c="'+i+'">Copiar</button></div></div>').join("");
+}
+function seg(id, set){ document.getElementById(id).addEventListener("click", e => { const v = e.target.dataset.v; if (!v) return; set(v); document.querySelectorAll("#"+id+" button").forEach(b => b.classList.toggle("on", b.dataset.v === v)); render(); }); }
+seg("canal", v => canal = v); seg("sit", v => sit = v);
+F.forEach(id => document.getElementById(id).addEventListener("input", render));
+document.getElementById("out").addEventListener("click", e => { const i = e.target.dataset.c; if (i != null) E.copy(T()[i]); });
+render();
+}
+</script>
+</body>
+</html>

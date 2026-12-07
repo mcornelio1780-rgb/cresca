@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lienzo de Propuesta de Valor · Escala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/escala.css">
+<style>
+.layout{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}}
+.inputs .card{margin-bottom:12px}
+.inputs textarea{min-height:92px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.canvas{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:0}
+@media(max-width:620px){.canvas{grid-template-columns:1fr}.arrows{display:none}}
+.sq,.ci{aspect-ratio:1/1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:2.5px solid #0B0F14;overflow:hidden;background:#fff}
+.sq{border-radius:14px}
+.ci{border-radius:50%}
+.zone{padding:12px;border:1px solid rgba(11,15,20,.18);font-size:11.5px;line-height:1.35;overflow:hidden;color:#0B0F14}
+.zone h4{font-family:"JetBrains Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.zone ul{list-style:none;display:grid;gap:4px}
+.zone li{background:#F4F2EC;border-radius:6px;padding:3px 6px}
+.z-prod{grid-row:1/3;grid-column:1;background:#F7FBE6}
+.z-crea{grid-column:2;grid-row:1}.z-ali{grid-column:2;grid-row:2}
+.z-ale{grid-column:1;grid-row:1;padding:34% 8px 6px 26%;font-size:10.5px}
+.z-fru{grid-column:1;grid-row:2;padding:6px 8px 30% 26%;font-size:10.5px}
+.z-tra{grid-column:2;grid-row:1/3;background:#F7FBE6;padding:12px 22% 12px 10px;font-size:10.5px;display:flex;flex-direction:column;justify-content:center}
+.z-crea li,.z-ale li{background:#E8F9B5}
+.z-ali li,.z-fru li{background:#FFE2D4}
+.arrows{text-align:center;font-family:"JetBrains Mono",monospace;font-weight:700;color:#3F5600;font-size:22px}
+.cap{text-align:center;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;text-transform:uppercase;margin-top:8px;color:#0B0F14}
+.fit{margin-top:18px;padding:16px;border-radius:12px;background:#0B0F14;color:#F4F2EC}
+.fit b{color:#C6F432}
+.avoid{break-inside:avoid;page-break-inside:avoid}
+</style>
+</head>
+<body>
+<main class="tool"><div class="wrap">
+  <span class="eyebrow">Herramienta 2 · Paso S · Segmento y oferta</span>
+  <h1 style="margin:10px 0 12px">Lienzo de Propuesta de Valor</h1>
+  <p class="lead">Escribe a la izquierda, una idea por línea. El lienzo se llena solo, en tiempo real. A la derecha queda tu cliente (círculo) y lo que tú le ofreces (cuadrado). Cuando encajan, tienes una propuesta de valor.</p>
+
+  <div class="layout" style="margin-top:24px">
+    <div class="inputs no-print">
+      <div class="card">
+        <label for="empresa">Empresa</label><input id="empresa" placeholder="Tu empresa">
+        <label for="segmento" style="margin-top:10px">Segmento de cliente</label><input id="segmento" placeholder="Ej.: dueños de restaurantes con 2 a 5 locales">
+        <label for="oferta" style="margin-top:10px">Producto u oferta</label><input id="oferta" placeholder="Ej.: sistema de reservas y fidelización">
+      </div>
+      <div class="card"><b>Perfil del cliente</b>
+        <label for="tra" style="margin-top:10px">Trabajos del cliente</label><textarea id="tra" placeholder="Qué intenta lograr o resolver"></textarea><div class="hint">Tareas, problemas que resolver, necesidades.</div>
+        <label for="fru" style="margin-top:10px">Frustraciones</label><textarea id="fru" placeholder="Qué le molesta, qué riesgos teme"></textarea>
+        <label for="ale" style="margin-top:10px">Alegrías</label><textarea id="ale" placeholder="Qué resultados quiere, qué lo haría feliz"></textarea>
+      </div>
+      <div class="card"><b>Mapa de valor</b>
+        <label for="prod" style="margin-top:10px">Productos y servicios</label><textarea id="prod" placeholder="Qué vendes"></textarea>
+        <label for="ali" style="margin-top:10px">Aliviadores de frustraciones</label><textarea id="ali" placeholder="Cómo eliminas o reduces cada frustración"></textarea>
+        <label for="crea" style="margin-top:10px">Creadores de alegrías</label><textarea id="crea" placeholder="Cómo generas cada alegría"></textarea>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="ejemplo" type="button">Ver un ejemplo</button>
+        <button class="btn" id="limpiar" type="button">Limpiar</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <button class="btn btn-lima" id="pdfBtn">Descargar PDF</button>
+        <button class="btn" id="copyFit">Copiar mi propuesta de valor</button>
+      </div>
+      <div class="report" id="report"></div>
+    </div>
+  </div>
+</div></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="../assets/escala.js"></script>
+<script>
+{
+const E = ESCALA; E.header("Lienzo de valor");
+const F = ["empresa","segmento","oferta","tra","fru","ale","prod","ali","crea"];
+const SAVE = "escala_lienzo_v1";
+const s = E.store(SAVE) || {};
+F.forEach(id => { if (s[id]) document.getElementById(id).value = s[id]; });
+const ses = E.empresa(); if (ses && ses.empresa && !document.getElementById("empresa").value) document.getElementById("empresa").value = ses.empresa;
+
+const v = id => document.getElementById(id).value.trim();
+const items = id => v(id).split("\n").map(x => x.trim()).filter(Boolean);
+const list = id => { const it = items(id); return it.length ? "<ul>" + it.map(x => "<li>" + E.esc(x) + "</li>").join("") + "</ul>" : '<span style="opacity:.45">—</span>'; };
+const first = (id, alt) => items(id)[0] || alt;
+
+function fitText(){
+  return "Nuestro " + (v("oferta") || "[producto]") + " ayuda a " + (v("segmento") || "[segmento]") + " que quieren " + first("tra","[trabajo]").toLowerCase() +
+    ", porque " + first("ali","[alivia una frustración]").toLowerCase() + " y " + first("crea","[crea una alegría]").toLowerCase() + ".";
+}
+
+function render(){
+  const o = {}; F.forEach(id => o[id] = document.getElementById(id).value); E.store(SAVE, o);
+  let r = E.reportHead("Lienzo de Propuesta de Valor");
+  r += '<h2>' + E.esc(v("empresa") || "Tu empresa") + '</h2><p class="small">Segmento: ' + E.esc(v("segmento") || "—") + ' · Oferta: ' + E.esc(v("oferta") || "—") + '</p>';
+  r += '<div class="canvas avoid" style="margin-top:18px">' +
+    '<div><div class="sq"><div class="zone z-prod"><h4>Productos y servicios</h4>' + list("prod") + '</div><div class="zone z-crea"><h4>Creadores de alegrías</h4>' + list("crea") + '</div><div class="zone z-ali"><h4>Aliviadores de frustraciones</h4>' + list("ali") + '</div></div><div class="cap">Mapa de valor</div></div>' +
+    '<div class="arrows">⇄</div>' +
+    '<div><div class="ci"><div class="zone z-ale"><h4>Alegrías</h4>' + list("ale") + '</div><div class="zone z-fru"><h4>Frustraciones</h4>' + list("fru") + '</div><div class="zone z-tra"><h4>Trabajos del cliente</h4>' + list("tra") + '</div></div><div class="cap">Perfil del cliente</div></div>' +
+    '</div>';
+  r += '<div class="fit avoid"><b>Mi propuesta de valor</b><div style="margin-top:6px">' + E.esc(fitText()) + '</div></div>';
+  const gaps = [];
+  if (items("fru").length > items("ali").length) gaps.push("Hay frustraciones sin aliviador. Revisa cuáles no estás resolviendo.");
+  if (items("ale").length > items("crea").length) gaps.push("Hay alegrías sin creador. ¿Qué resultado esperado no estás entregando?");
+  if (!items("tra").length) gaps.push("Falta describir los trabajos del cliente: es el punto de partida.");
+  r += '<h3 style="margin-top:18px">Chequeo de encaje</h3>' + (gaps.length ? "<ul style='margin-left:18px'>" + gaps.map(g => "<li>" + g + "</li>").join("") + "</ul>" : "<p>Cada frustración y alegría tiene una respuesta en tu oferta. Valida el lienzo con 5 clientes reales esta semana.</p>");
+  r += E.reportFoot();
+  document.getElementById("report").innerHTML = r;
+}
+F.forEach(id => document.getElementById(id).addEventListener("input", render));
+render();
+
+document.getElementById("ejemplo").addEventListener("click", () => {
+  const ex = { segmento:"Dueños de restaurantes con 2 a 5 locales en Lima", oferta:"sistema de reservas y fidelización por WhatsApp",
+    tra:"Llenar las mesas de lunes a jueves\nQue los clientes vuelvan\nSaber qué local rinde más", fru:"Mesas vacías entre semana\nReservas que no llegan\nDepender de apps con comisiones altas",
+    ale:"Clientes que regresan solos\nMenos comisiones\nReportes claros por local", prod:"Reservas por WhatsApp\nProgramas de puntos\nReporte semanal por local",
+    ali:"Recordatorio automático 2 horas antes\nCanal propio sin comisión por pedido", crea:"Puntos y beneficios que traen al cliente de vuelta\nTablero simple por local cada lunes" };
+  Object.entries(ex).forEach(([k,val]) => document.getElementById(k).value = val); render();
+});
+document.getElementById("limpiar").addEventListener("click", () => { F.forEach(id => { if (id !== "empresa") document.getElementById(id).value = ""; }); render(); });
+document.getElementById("copyFit").addEventListener("click", () => E.copy(fitText()));
+document.getElementById("pdfBtn").addEventListener("click", () => E.pdf(document.getElementById("report"), "lienzo-propuesta-valor-" + E.slug(v("empresa")) + ".pdf"));
+}
+</script>
+</body>
+</html>

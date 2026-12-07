@@ -1,0 +1,258 @@
+{
+ "programa": "Escala",
+ "cohorte": "Cohorte 1 · 19 ene – 13 mar 2027",
+ "anuncio": "Bienvenida a Escala. Las sesiones se activan el día de cada taller.",
+ "soporteWhatsapp": "51995422760",
+ "limly": {
+  "codigo": "",
+  "url": "https://www.limly.io",
+  "texto": "Acceso de cortesía a Limly para participantes de Escala."
+ },
+ "empresas": [
+  {
+   "usuario": "cresca-demo",
+   "empresa": "Empresa Demo",
+   "salt": "2e42f4d99cfb",
+   "hash": "dd44660e0594e92f498c84eac96835c893ed60e47bd570e9939cb53e8d9c5263",
+   "activa": true,
+   "demo": true,
+   "nota": "Cuenta de demostración para mostrar el portal. Sesiones 1 a 4 de ejemplo."
+  }
+ ],
+ "sesiones": [
+  {
+   "id": 1,
+   "semana": 1,
+   "fecha": "2027-01-19",
+   "tipo": "Taller",
+   "titulo": "E · Evidencia: bienvenida y Diagnóstico Escala",
+   "activa": false,
+   "zoom": "",
+   "grabacion": "",
+   "materiales": [
+    {
+     "t": "Diagnóstico Escala",
+     "url": "herramientas/diagnostico.html"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "semana": 1,
+   "fecha": "2027-01-21",
+   "tipo": "Clínica",
+   "titulo": "Lectura del diagnóstico en grupo",
+   "activa": false,
+   "zoom": "",
+   "grabacion": "",
+   "materiales": []
+  },
+  {
+   "id": 3,
+   "semana": 2,
+   "fecha": "2027-01-26",
+   "tipo": "Taller",
+   "titulo": "S · Segmento y oferta",
+   "activa": false,
+   "zoom": "",
+   "grabacion": "",
+   "materiales": [
+    {
+     "t": "Lienzo de Propuesta de Valor",
+     "url": "herramientas/lienzo.html"
+    },
+    {
+     "t": "Prompts del paso S",
+     "url": "herramientas/prompts.html"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "semana": 2,
+   "fecha": "2027-01-28",
+   "tipo": "Clínica",
+   "titulo": "Revisión de ofertas y precios",
+   "activa": false,
+   "zoom": "",
+   "grabacion": "",
+   "materiales": []
+  },
+  {
+   "id": 5,
+   "semana": 3,
+   "fecha": "2027-02-02",
+   "tipo": "Taller",
+   "titulo": "C · Captación",
+   "activa": false,
+   "zoom": "",
+   "grabacion": "",
+   "materiales": [
+    {
+     "t": "Mensajes de Captación",
+     "url": "herramientas/mensajes.html"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "semana": 3,
+   "fecha": "2027-02-04",
+   "tipo": "Clínica",
+   "titulo": "Mensajes y primer experimento",
+   "activa": false,
+   "zoom": "",
+   "grabacion": "",
+   "materiales": []
+  },
+  {
+   "id": 7,
+   "semana": 4,
+   "fecha": "2027-02-09",
+   "tipo": "Taller",
+   "titulo": "A · Acuerdo: proceso comercial",
+   "activa": false,
+   "zoom": "",
+   "grabacion": "",
+   "materiales": [
+    {
+     "t": "Playbook de Ventas Escala (PDF)",
+     "url": "herramientas/material.html?d=playbook"
+    },
+    {
+     "t": "Pipeline Escala",
+     "url": "herramientas/pipeline.html"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "semana": 4,
+   "fecha": "2027-02-11",
+   "tipo": "Clínica",
+   "titulo": "Práctica de venta y pipeline",
+   "activa": false,
+   "zoom": "",
+   "grabacion": "",
+   "materiales": []
+  },
+  {
+   "id": 9,
+   "semana": 5,
+   "fecha": "2027-02-16",
+   "tipo": "Taller",
+   "titulo": "L · Liderazgo y equipo",
+   "activa": false,
+   "zoom": "",
+   "grabacion": "",
+   "materiales": [
+    {
+     "t": "Manual de Organización y Rutinas (PDF)",
+     "url": "herramientas/material.html?d=manual"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "semana": 5,
+   "fecha": "2027-02-18",
+   "tipo": "Clínica",
+   "titulo": "Delegar de verdad",
+   "activa": false,
+   "zoom": "",
+   "grabacion": "",
+   "materiales": []
+  },
+  {
+   "id": 11,
+   "semana": 6,
+   "fecha": "2027-02-23",
+   "tipo": "Taller",
+   "titulo": "A · Automatización con IA (Pierre Baldera)",
+   "activa": false,
+   "zoom": "",
+   "grabacion": "",
+   "materiales": [
+    {
+     "t": "Biblioteca de Prompts Escala",
+     "url": "herramientas/prompts.html"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "semana": 6,
+   "fecha": "2027-02-25",
+   "tipo": "Clínica",
+   "titulo": "Construye tus 3 automatizaciones",
+   "activa": false,
+   "zoom": "",
+   "grabacion": "",
+   "materiales": []
+  },
+  {
+   "id": 13,
+   "semana": 7,
+   "fecha": "2027-03-02",
+   "tipo": "Taller",
+   "titulo": "Integración: Tablero y Plan 2027",
+   "activa": false,
+   "zoom": "",
+   "grabacion": "",
+   "materiales": [
+    {
+     "t": "Tablero de Crecimiento",
+     "url": "herramientas/tablero.html"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "semana": 7,
+   "fecha": "2027-03-04",
+   "tipo": "Clínica",
+   "titulo": "Revisión del plan",
+   "activa": false,
+   "zoom": "",
+   "grabacion": "",
+   "materiales": []
+  },
+  {
+   "id": 15,
+   "semana": 8,
+   "fecha": "2027-03-09",
+   "tipo": "Taller",
+   "titulo": "Plan de 90 días",
+   "activa": false,
+   "zoom": "",
+   "grabacion": "",
+   "materiales": []
+  },
+  {
+   "id": 16,
+   "semana": 8,
+   "fecha": "2027-03-11",
+   "tipo": "Clínica",
+   "titulo": "Ensayo del Demo Day",
+   "activa": false,
+   "zoom": "",
+   "grabacion": "",
+   "materiales": []
+  },
+  {
+   "id": 17,
+   "semana": 8,
+   "fecha": "2027-03-13",
+   "tipo": "Demo Day",
+   "titulo": "Demo Day presencial en Lima y graduación",
+   "activa": false,
+   "zoom": "",
+   "grabacion": "",
+   "materiales": []
+  }
+ ],
+ "supabase": {
+  "url": "",
+  "anonKey": ""
+ }
+}

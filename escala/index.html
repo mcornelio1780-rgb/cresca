@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escala · powered by Cresca — Tu negocio puede crecer sin depender de ti</title>
+<meta name="description" content="Escala, de Cresca: programa de 8 semanas para dueños y líderes de empresas de cualquier rubro y etapa. Ventas, equipo y liderazgo en un solo sistema. Charla gratuita online el miércoles 16 de diciembre.">
+<meta property="og:title" content="Escala · powered by Cresca">
+<meta property="og:description" content="Tu negocio puede crecer sin depender de ti. Charla gratuita online: miércoles 16 de diciembre, 7:00 p. m. (Lima). Cupos limitados.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/escala.css">
+<style>
+body{font-size:17px}
+section{padding:84px 0;border-top:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:12px}
+.navr{display:flex;align-items:center;gap:10px}
+.navl{display:flex;gap:20px;font-weight:600;font-size:15px}
+.navl a{text-decoration:none;color:var(--muted)}
+.back{text-decoration:none;font-weight:700;font-size:14px;color:var(--fg);border:1px solid var(--line,rgba(127,127,127,.35));border-radius:999px;padding:7px 12px;white-space:nowrap}.back:hover{border-color:var(--fg)}
+@media(max-width:560px){.back+.back{display:none}}.navl a:hover{color:var(--fg)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{font:inherit;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;background:none;border:0;color:var(--muted);padding:8px 9px;cursor:pointer;min-height:38px}
+.lang button.on{background:var(--lima);color:var(--noche)}
+@media(max-width:1020px){.navl{display:none}}
+@media(max-width:560px){.brand .sub,.nav .portal-btn{display:none}}
+.hero{padding:70px 0 60px;border-top:0}
+.hero h1{font-size:clamp(38px,6.2vw,72px);margin:14px 0 20px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hgrid{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center}
+@media(max-width:960px){.hgrid{grid-template-columns:1fr}}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.langnote{display:inline-flex;gap:8px;align-items:center;margin-top:18px;padding:8px 14px;border-radius:999px;border:1px dashed var(--acc);font-size:14px;font-weight:700}
+.ev{background:var(--lima);color:var(--noche);border-radius:24px;padding:28px}
+.ev .eyebrow{color:var(--lima-txt)}
+.ev h3{font-size:28px;margin:8px 0 12px}
+.ev ul{list-style:none;display:grid;gap:8px;font-weight:600}
+.ev li{display:flex;gap:10px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 4px}
+.cd div{background:var(--noche);color:var(--papel);border-radius:12px;padding:10px 4px;text-align:center}
+.cd b{display:block;font-family:"JetBrains Mono",monospace;font-size:24px;color:var(--lima)}
+.cd span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:54px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat b{display:block;font-family:"JetBrains Mono",monospace;font-size:clamp(26px,3vw,36px);color:var(--acc)}
+.stat span{font-size:14px;color:var(--muted)}
+.sym{display:flex;gap:14px}.sym i{font-style:normal;font-family:"JetBrains Mono",monospace;color:var(--naranja);font-weight:700}
+.L{font-family:"Bricolage Grotesque",sans-serif;font-size:56px;line-height:1;color:var(--acc)}
+.meta{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);margin:6px 0 10px}
+.gate{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:14.5px}.gate b{color:var(--acc)}
+.week{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1fr);gap:18px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);margin-top:10px}
+@media(max-width:760px){.week{grid-template-columns:1fr}}
+.week .w{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--acc)}
+.tag{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;margin-right:6px;display:inline-block;margin-bottom:6px}
+.t1{background:rgba(198,244,50,.16);color:var(--acc)}.t2{background:rgba(91,124,255,.16);color:var(--azul)}.t3{background:rgba(255,122,69,.16);color:var(--naranja)}.t4{background:rgba(155,123,255,.18);color:var(--violeta)}
+.num{font-family:"JetBrains Mono",monospace;font-size:34px;font-weight:700;color:var(--acc)}
+.split{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:22px 0 10px;border:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.tool b{display:block}.tool .ic{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--acc);font-weight:700}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:800px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.price{display:flex;flex-direction:column}
+.price.hot{border:2px solid var(--lima)}
+.amt{font-family:"JetBrains Mono",monospace;font-size:40px;font-weight:700;margin:10px 0 2px}
+.strike{text-decoration:line-through;opacity:.5;font-size:20px;margin-left:8px}
+.price ul{list-style:none;margin:16px 0 20px;display:grid;gap:8px;font-size:15.5px}
+.price li::before{content:"→ ";color:var(--acc);font-weight:800}
+.price .btn{margin-top:auto}
+.ribbon{align-self:flex-start;background:var(--lima);color:var(--noche);font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:normal}
+.fw{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px}
+@media(max-width:960px){.fw{grid-template-columns:1fr}}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.row2{grid-template-columns:1fr}}
+.field{margin-bottom:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:6px 0 16px}.check input{width:auto;margin-top:4px}
+.ok{display:none;margin-top:16px;padding:20px;border-radius:16px;border:1.5px solid var(--lima);background:rgba(198,244,50,.08)}.ok.show{display:block}
+.err{color:var(--naranja);font-size:14px;margin-top:8px;min-height:18px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:800;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--acc);font-family:"JetBrains Mono",monospace}details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:8px;max-width:840px}
+.faqgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+@media(max-width:860px){.faqgrid{grid-template-columns:1fr}}
+.luma{display:none}.luma.show{display:block}
+.lockwrap{position:relative}
+.ghost{filter:blur(5px);opacity:.6;user-select:none;pointer-events:none}
+.gb{display:block;height:11px;border-radius:6px;background:var(--line);margin:7px 0;width:100%}
+.lockcard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,520px);text-align:center;background:var(--card);border:1.5px solid var(--lima);border-radius:20px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.25);display:grid;gap:8px;justify-items:center}
+footer{padding:44px 0 60px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.waf{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.waf svg{width:30px;height:30px}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.who{grid-template-columns:1fr}}
+
+.team2{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:24px}
+.person{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.person h3{font-size:28px;margin:0}
+.person .role{font-weight:800;font-size:15px;color:var(--acc)}
+.person p{font-size:15px;color:var(--muted);margin:0}
+.ph2{display:flex;gap:18px;align-items:center}
+.ph2 img{width:112px;height:112px;border-radius:30px;object-fit:cover;flex:none}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chips2 span{font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.person .lab{font:700 12px 'JetBrains Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.person .li{font-weight:800;font-size:14px;color:var(--fg);text-underline-offset:3px;margin-top:auto}
+.logos{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.lt{background:#fff;border-radius:14px;height:74px;display:flex;align-items:center;justify-content:center;padding:10px;border:1px solid var(--line)}
+.lt img{max-height:52px;max-width:100%;object-fit:contain;display:block}
+.lt.cap{height:auto;flex-direction:column;gap:6px;padding:12px 10px}
+.lt.cap small{font:700 11px Manrope,sans-serif;color:#4A515D;text-align:center;line-height:1.25}
+.limly{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:20px}
+.limly h3{font-size:24px;margin:0}.limly p{margin:0;font-size:15px}
+.top2{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.top2 img{width:56px;height:56px;border-radius:12px}
+.kp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.kp div{border-top:3px solid var(--lima);padding-top:8px}.kp b{display:block;font:800 30px/1 'Bricolage Grotesque',sans-serif}.kp span{font-size:13px;color:var(--muted)}
+.btn-wa svg{margin-right:8px;flex:none}
+.gstep{margin-top:16px;padding:16px;border-radius:14px;background:rgba(37,211,102,.12);border:1.5px solid #25D366;gap:10px;justify-items:start}
+.gstep b{font-size:17px}
+.gk{font:700 12px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#1DA851}
+.wam{position:fixed;inset:0;z-index:200;background:rgba(5,8,12,.62);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;animation:wamf .25s ease-out}
+.wam[hidden]{display:none}
+.wamc{width:min(460px,100%);background:linear-gradient(var(--card),var(--card)),var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:26px;padding:30px 28px 22px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.45);animation:wamu .35s cubic-bezier(.2,.9,.3,1.2)}
+.wami{width:76px;height:76px;margin:0 auto 14px;border-radius:24px;background:#25D366;color:#0B0F14;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(37,211,102,.18)}
+.wamc h3{font-size:24px;line-height:1.15;margin:8px 0 10px}
+.wamc p{color:var(--muted);font-size:15.5px;margin:0 0 20px}
+.wamb{width:100%;justify-content:center;min-height:52px;font-size:16px}
+.wamx{margin-top:10px;background:none;border:0;color:var(--muted);font:600 14px inherit;cursor:pointer;padding:10px;text-decoration:underline;text-underline-offset:3px}
+@keyframes wamf{from{opacity:0}}@keyframes wamu{from{opacity:0;transform:translateY(18px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.wam,.wamc{animation:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Cresca"><span id="logo"></span><span class="wordmark">cresca</span><span class="sub">Escala</span></a>
+    <nav class="navl" id="navl"></nav>
+    <div class="navr">
+      <a class="back" href="../index.html" title="Volver a la web de Cresca">← Cresca</a><a class="back" href="../blog/" data-blog>Blog</a>
+      <div class="lang" id="lang" role="group" aria-label="Idioma"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="pt">PT</button><button data-l="fr">FR</button></div>
+      <a class="btn portal-btn" href="portal.html" id="portalBtn" style="padding:8px 14px;font-size:14px"></a>
+      <button class="theme" id="themeBtn" aria-label="Tema">◐</button>
+    </div>
+  </div>
+</header>
+<main id="app"></main>
+<footer><div class="wrap"><div id="foot1"></div><div><a href="../index.html">Cresca</a> · <a href="../blog/" data-blog>Blog</a> · <a href="../index.html#legal" id="foot2"></a> · <a href="mailto:manyosa@limly.io">manyosa@limly.io</a> · WhatsApp +51 995 422 760</div></div></footer>
+<a class="waf" id="waf" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" fill="#0B0F14"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg></a>
+
+<script src="assets/escala.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/visuals.js"></script>
+<script src="assets/team.js"></script>
+<script>
+{
+/* ===== CONFIGURACIÓN ===== */
+const CONFIG = {
+  whatsapp: "51995422760",
+  email: "manyosa@limly.io",
+  supabase: { url: "https://fntwbkisknhinsiqrysw.supabase.co", anonKey: "sb_publishable_Zh7nCLY-0cui8mr_ylN38w__PdSxbvw" }, // url: Project URL · anonKey: la "Publishable key" (sb_publishable_…) o la anon key antigua · recomendado: guarda cada registro en tu tabla registros_charla (ver LEEME.md)
+  formEndpoint: "",        // opcional: Google Apps Script para guardar registros también en una hoja (ver LEEME.md)
+  whatsappGroup: "https://chat.whatsapp.com/CED99R8leB80CqHegFPeL1", // grupo de WhatsApp de la charla
+  lumaUrl: "",             // opcional: enlace público del evento en Luma (ej. https://luma.com/escala-16dic)
+  lumaEventId: "",         // si lo pones (evt-…), el registro se hace con Luma incrustado y reemplaza al formulario
+  polar: { reserva: "", fundador: "", cohorte: "", segunda: "" }, // enlaces de checkout de Polar (solo tarjeta)
+  charla: "2026-12-16T19:00:00-05:00"
+};
+/* ========================= */
+const E = ESCALA, V = ESCALA_VIS, $ = s => document.querySelector(s), esc = E.esc;
+document.getElementById("logo").innerHTML = E.logo(); document.querySelector("#logo svg").style.cssText = "width:30px;height:30px";
+E.theme();
+
+function pick(){ let l = null; try { l = localStorage.getItem("cresca-lang"); } catch(e){}
+  if (!l) { const n = (navigator.language || "es").slice(0,2); l = ["es","en","pt","fr"].includes(n) ? n : "es"; } return l; }
+let L = pick();
+
+function checkout(key){ return CONFIG.polar[key] || ("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(I18N[L].f.waCohort)); }
+
+function render(){
+  const C = I18N[L]; document.documentElement.lang = L;
+  document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.l === L));
+  $("#navl").innerHTML = C.nav.map(([h,t]) => '<a href="#'+h+'">'+t+'</a>').join("");
+  $("#portalBtn").textContent = C.portal; $("#foot1").innerHTML = C.foot; $("#foot2").textContent = C.legal;
+  const row = w => '<div class="week"><div><span class="w">'+w[0]+'</span><div class="small">'+w[1]+'</div></div><div><span class="tag '+w[2]+'">'+w[3]+'</span>'+w[4]+'</div><div><span class="tag '+w[5]+'">'+w[6]+'</span>'+w[7]+'</div></div>';
+  const ghost = w => '<div class="week ghost" aria-hidden="true"><div><span class="w">'+w[0]+'</span><div class="small">'+w[1]+'</div></div><div><i class="gb" style="width:38%"></i><i class="gb"></i><i class="gb" style="width:70%"></i></div><div><i class="gb" style="width:30%"></i><i class="gb" style="width:85%"></i></div></div>';
+  const W = row(C.weeks[0]) + '<div class="lockwrap">' + C.weeks.slice(1,8).map(ghost).join("") + '<div class="lockcard"><div style="font-size:28px">🔒</div><h3>'+C.f.lockT+'</h3><p class="muted">'+C.f.lockP+'</p><a class="btn btn-lima" href="#registro">'+C.f.lockB+'</a></div></div>' + row(C.weeks[8]);
+  $("#app").innerHTML = `
+  <section class="hero"><div class="wrap hgrid">
+    <div>
+      <span class="eyebrow">${C.h.eyebrow}</span>
+      <h1>${C.h.title}</h1>
+      <p class="lead">${C.h.lead}</p>
+      <div class="ctas"><a class="btn btn-lima" href="#registro">${C.h.cta1}</a><a class="btn" href="#metodo">${C.h.cta2}</a></div>
+      <div class="langnote">🗣️ ${C.h.spanish}</div>
+      <div class="chips">${C.h.chips.map(c => '<span class="chip">'+c+'</span>').join("")}</div>
+    </div>
+    <aside class="ev">
+      <span class="eyebrow">${C.ev.eyebrow}</span><h3>${C.ev.title}</h3>
+      <ul>${C.ev.items.map(i => '<li>'+i+'</li>').join("")}</ul>
+      <div class="cd"><div><b id="cd-d">--</b><span>${C.ev.cd[0]}</span></div><div><b id="cd-h">--</b><span>${C.ev.cd[1]}</span></div><div><b id="cd-m">--</b><span>${C.ev.cd[2]}</span></div><div><b id="cd-s">--</b><span>${C.ev.cd[3]}</span></div></div>
+      <a class="btn" href="#registro" style="background:var(--noche);color:var(--papel);width:100%;margin-top:12px">${C.ev.cta}</a>
+    </aside>
+  </div>
+  <div class="wrap"><div class="stats">${C.stats.map(s => '<div class="stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join("")}</div></div></section>
+
+  <section id="problema"><div class="wrap">
+    <span class="eyebrow">${C.pb.eyebrow}</span><h2>${C.pb.title}</h2><p class="lead">${C.pb.lead}</p>
+    <div class="grid g2" style="margin-top:28px">${[0,1].map(k => '<div class="card grid" style="gap:14px">'+C.pb.items.slice(k*3,k*3+3).map((t,i) => '<div class="sym"><i>0'+(k*3+i+1)+'</i><div>'+t+'</div></div>').join("")+'</div>').join("")}</div>
+    ${V.hub(L)}
+  </div></section>
+
+  <section id="para-quien"><div class="wrap">
+    <span class="eyebrow">${C.who.eyebrow}</span><h2>${C.who.title}</h2><p class="lead">${C.who.lead}</p>
+    <div class="stages" style="margin-top:26px">${C.who.stages.map(s => '<div class="card"><span class="eyebrow" style="font-size:11px">'+s[0]+'</span><h3 style="margin-top:6px">'+s[1]+'</h3><p class="small">'+s[2]+'</p></div>').join("")}</div>
+    <div class="chips" style="margin-top:18px">${C.who.sectors.map(c => '<span class="chip">'+c+'</span>').join("")}</div>
+  </div></section>
+
+  <section id="metodo"><div class="wrap">
+    <span class="eyebrow">${C.m.eyebrow}</span><h2>${C.m.title}</h2><p class="lead">${C.m.lead}</p>
+    ${V.route(L, C)}
+    <div class="grid g3" style="margin-top:30px">${C.m.steps.map(s => '<div class="card"><div class="L">'+s[0]+'</div><h3>'+s[1]+'</h3><div class="meta">'+s[2]+'</div><p>'+s[3]+'</p><div class="gate"><b>'+C.m.gate+':</b> '+s[4]+'</div></div>').join("")}</div>
+    <p class="small" style="margin-top:12px">${C.m.note}</p>
+  </div></section>
+
+  <section id="programa"><div class="wrap">
+    <span class="eyebrow">${C.p.eyebrow}</span><h2>${C.p.title}</h2><p class="lead">${C.p.lead}</p>
+    <div class="grid g4" style="margin-top:28px">${C.p.formats.map(f => '<div class="card"><div class="num">'+f[0]+'</div><b>'+f[1]+'</b><p class="small">'+f[2]+'</p></div>').join("")}</div>
+    ${V.week(L, C.p.split)}
+    <div style="margin-top:28px">${W}</div>
+    <p class="small" style="margin-top:12px">${C.p.note}</p>
+  </div></section>
+
+  <section id="herramientas"><div class="wrap">
+    <span class="eyebrow">${C.t.eyebrow}</span><h2>${C.t.title}</h2><p class="lead">${C.t.lead}</p>
+    <div class="grid g4" style="margin-top:28px">${C.t.items.map(t => '<div class="card tool"><span class="ic">'+t[0]+'</span><b style="margin-top:6px">'+t[1]+'</b><span class="small">'+t[2]+'</span></div>').join("")}</div>
+    ${V.radar(L)}
+    <div class="ctas"><a class="btn btn-lima" href="herramientas/diagnostico.html">${C.t.try}</a></div>
+  </div></section>
+
+  <section id="resultados"><div class="wrap">
+    <span class="eyebrow">${C.r.eyebrow}</span><h2>${C.r.title}</h2>
+    ${V.ba(L)}
+    <div class="grid g3" style="margin-top:26px">${C.r.cols.map(c => '<div class="card"><h3 style="color:var(--acc)">'+c[0]+'</h3><ul style="margin-left:18px;display:grid;gap:6px">'+c[1].map(x => '<li>'+x+'</li>').join("")+'</ul></div>').join("")}</div>
+    <p class="small" style="margin-top:12px">${C.r.note}</p>
+  </div></section>
+
+  <section id="equipo"><div class="wrap">
+    <span class="eyebrow">${C.team.eyebrow}</span><h2>${C.team.title}</h2>
+    ${window.escalaTeam ? escalaTeam(L, C.team.people) : ""}
+  </div></section>
+
+  <section id="inversion"><div class="wrap">
+    <span class="eyebrow">${C.pr.eyebrow}</span><h2>${C.pr.title}</h2><p class="lead">${C.pr.lead}</p>
+    <div class="grid g3" style="margin-top:30px">
+      <div class="card price hot"><span class="ribbon">${C.pr.f[0]}</span><div class="amt">US$ 690<span class="strike">US$ 1,490</span></div><div class="small">${C.pr.f[1]}</div><ul>${C.pr.incl.map(x => '<li>'+x+'</li>').join("")}</ul><a class="btn btn-lima" href="${checkout("fundador")}" target="_blank" rel="noopener">${C.pr.f[2]}</a></div>
+      <div class="card price"><span class="chip" style="align-self:flex-start">${C.pr.n[0]}</span><div class="amt">US$ 890</div><div class="small">${C.pr.n[1]}</div><ul>${C.pr.n[2].map(x => '<li>'+x+'</li>').join("")}</ul><a class="btn" href="${checkout("cohorte")}" target="_blank" rel="noopener">${C.pr.n[3]}</a></div>
+      <div class="card price"><span class="chip" style="align-self:flex-start">${C.pr.s[0]}</span><div class="amt">+ US$ 290</div><div class="small">${C.pr.s[1]}</div><ul>${C.pr.s[2].map(x => '<li>'+x+'</li>').join("")}</ul><a class="btn" href="${checkout("segunda")}" target="_blank" rel="noopener">${C.pr.s[3]}</a></div>
+    </div>
+    <div class="card" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center"><div>${C.pr.reserve}</div><a class="btn" href="${checkout("reserva")}" target="_blank" rel="noopener">${C.pr.reserveBtn}</a></div>
+    <p class="small" style="margin-top:10px">${C.pr.note}</p>
+  </div></section>
+
+  <section id="registro"><div class="wrap fw">
+    <div>
+      <span class="eyebrow">${C.f.eyebrow}</span><h2>${C.f.title}</h2><p class="lead">${C.f.lead}</p>
+      <div class="card" style="margin-top:20px"><h3>${C.ev.title}</h3><p class="muted">${C.f.talk}</p><p class="small" style="margin-top:8px">${C.f.talkMeta}</p></div>
+      <div class="card" style="margin-top:12px"><h3>${C.f.liveT}</h3><p class="muted">${C.f.live}</p></div>
+    </div>
+    <div class="card">
+      <div class="luma" id="lumaBox"><iframe id="lumaFrame" title="Registro en Luma" width="100%" height="560" frameborder="0" style="border:0;display:block;border-radius:12px" allowfullscreen></iframe><a class="btn btn-wa" id="groupBtn2" target="_blank" rel="noopener" style="display:none;margin-top:12px">${C.f.group}</a></div>
+      <form id="regForm" novalidate>
+        <div class="row2"><div class="field"><label for="nombre">${C.f.name}</label><input id="nombre" name="nombre" autocomplete="name"></div><div class="field"><label for="email">${C.f.mail}</label><input id="email" name="email" type="email" autocomplete="email"></div></div>
+        <div class="row2"><div class="field"><label for="whatsapp">${C.f.wa}</label><input id="whatsapp" name="whatsapp" type="tel" placeholder="+51 9XX XXX XXX" autocomplete="tel"></div><div class="field"><label for="ciudad">${C.f.city}</label><input id="ciudad" name="ciudad"></div></div>
+        <div class="row2"><div class="field"><label for="empresa">${C.f.co}</label><input id="empresa" name="empresa" autocomplete="organization"></div><div class="field"><label for="cargo">${C.f.role}</label><select id="cargo" name="cargo">${C.f.roles.map(r => '<option>'+r+'</option>').join("")}</select></div></div>
+        <div class="row2"><div class="field"><label for="etapa">${C.f.stage}</label><select id="etapa" name="etapa">${C.f.stages.map(r => '<option>'+r+'</option>').join("")}</select></div><div class="field"><label for="equipo">${C.f.team}</label><select id="equipo" name="equipo">${C.f.teams.map(r => '<option>'+r+'</option>').join("")}</select></div></div>
+        <div class="field"><label for="reto">${C.f.chal}</label><select id="reto" name="reto">${C.f.chals.map(r => '<option>'+r+'</option>').join("")}</select></div>
+        <div class="field"><label for="fuente">${C.f.src}</label><select id="fuente" name="fuente">${C.f.srcs.map(r => '<option>'+r+'</option>').join("")}</select></div>
+        <label class="check"><input type="checkbox" id="acepto"> <span>${C.f.consent}</span></label>
+        <button type="submit" class="btn btn-lima" id="regBtn" style="width:100%">${C.f.reg}</button>
+        <div class="err" id="formErr" role="alert"></div>
+      </form>
+      <div class="ok" id="okBox" role="status"><div style="font-size:34px">🎉</div><h3>${C.f.okT}</h3><p class="muted">${C.f.okP}</p>
+        <div class="gstep" id="gStep" style="display:none"><span class="gk">${C.f.gK}</span><b>${C.f.gT}</b><a class="btn btn-wa" id="groupBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>${C.f.group}</a></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><a class="btn" id="gcal" target="_blank" rel="noopener">Google Calendar</a><button class="btn" id="icsBtn" type="button">${C.f.ics}</button></div>
+        <div id="confirmBox" style="display:none;margin-top:14px"><p class="small">${C.f.okP2}</p><a class="btn btn-wa" id="sendAgain" target="_blank" rel="noopener" style="margin-top:8px">${C.f.send}</a></div>
+      </div>
+    </div>
+  </div></section>
+  <div class="wam" id="waModal" role="dialog" aria-modal="true" aria-labelledby="wamT" hidden><div class="wamc"><div class="wami"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg></div><span class="gk">${C.f.gK}</span><h3 id="wamT">${C.f.gT}</h3><p>${C.f.gP}</p><a class="btn btn-wa wamb" id="wamGo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>${C.f.group}</a><button class="wamx" type="button" id="wamX">${C.f.later}</button></div></div>
+
+  <section id="faq"><div class="wrap">
+    <span class="eyebrow">${C.q.eyebrow}</span><h2>${C.q.title}</h2>
+    <div class="faqgrid">${[0,1].map(k => '<div>'+C.q.items.filter((_,i) => i%2===k).map(q => '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>').join("")+'</div>').join("")}</div>
+  </div></section>`;
+  bind();
+}
+
+function bind(){
+  const C = I18N[L];
+  if (CONFIG.lumaEventId) { $("#lumaFrame").src = "https://luma.com/embed/event/" + CONFIG.lumaEventId + "/simple"; $("#lumaBox").classList.add("show"); $("#regForm").style.display = "none"; if (CONFIG.whatsappGroup) { $("#groupBtn2").href = CONFIG.whatsappGroup; $("#groupBtn2").style.display = "inline-flex"; } }
+  const ev = { t: C.ev.title + " · Escala by Cresca", s:"20261217T000000Z", e:"20261217T013000Z", d: C.calDesc };
+  $("#gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(ev.t) + "&dates=" + ev.s + "/" + ev.e + "&details=" + encodeURIComponent(ev.d + (CONFIG.lumaUrl ? " " + CONFIG.lumaUrl : "")) + "&location=Online";
+  $("#icsBtn").addEventListener("click", () => E.download("charla-escala.ics", ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Cresca//Escala//ES","BEGIN:VEVENT","UID:escala-charla-20261216@cresca","DTSTAMP:20261203T120000Z","DTSTART:"+ev.s,"DTEND:"+ev.e,"SUMMARY:"+ev.t,"DESCRIPTION:"+ev.d,"LOCATION:Online","END:VEVENT","END:VCALENDAR"].join("\r\n"), "text/calendar"));
+  if (CONFIG.whatsappGroup) { $("#groupBtn").href = CONFIG.whatsappGroup; $("#gStep").style.display = "grid"; $("#wamGo").href = CONFIG.whatsappGroup; }
+  const closeM = () => { $("#waModal").hidden = true; document.body.style.overflow = ""; };
+  $("#wamX").addEventListener("click", closeM); $("#wamGo").addEventListener("click", () => setTimeout(closeM, 300));
+  $("#waModal").addEventListener("click", ev => { if (ev.target.id === "waModal") closeM(); });
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !$("#waModal").hidden) closeM(); });
+  $("#regForm").addEventListener("submit", async e => {
+    e.preventDefault(); const err = $("#formErr"); err.textContent = "";
+    const d = Object.fromEntries(new FormData(e.target).entries());
+    if (!d.nombre || !d.email || !d.whatsapp || !d.empresa) { err.textContent = C.f.e1; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { err.textContent = C.f.e2; return; }
+    if (d.whatsapp.replace(/\D/g,"").length < 8) { err.textContent = C.f.e3; return; }
+    if (!$("#acepto").checked) { err.textContent = C.f.e4; return; }
+    d.interes = "charla"; d.interes_texto = C.f.opts[0][1]; d.idioma = L; d.fecha = new Date().toISOString(); d.pagina = location.href;
+    const btn = $("#regBtn"); btn.disabled = true; btn.textContent = C.f.sending;
+    const msg = [C.f.msg0, "• " + d.interes_texto, "• " + d.nombre, "• " + d.email, "• WhatsApp: " + d.whatsapp, "• " + d.empresa + " (" + d.cargo + ")", "• " + d.etapa + " · " + d.equipo, "• " + (d.ciudad || "-"), "• " + d.reto, "• " + d.fuente].join("\n");
+    let saved = false;
+    if (CONFIG.supabase.url && CONFIG.supabase.anonKey) {
+      try { const r = await fetch(CONFIG.supabase.url.replace(/\/$/,"") + "/rest/v1/registros_charla", { method:"POST", headers: Object.assign({ apikey: CONFIG.supabase.anonKey, "Content-Type":"application/json", Prefer:"return=minimal" }, /^sb_/.test(CONFIG.supabase.anonKey) ? {} : { Authorization: "Bearer " + CONFIG.supabase.anonKey }),
+        body: JSON.stringify({ nombre:d.nombre, email:d.email, whatsapp:d.whatsapp, ciudad:d.ciudad, empresa:d.empresa, cargo:d.cargo, etapa:d.etapa, equipo:d.equipo, reto:d.reto, fuente:d.fuente, idioma:d.idioma, pagina:d.pagina }) }); saved = r.ok; } catch(x){}
+    }
+    if (CONFIG.formEndpoint) { try { await fetch(CONFIG.formEndpoint, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(d) }); saved = true; } catch(x){} }
+    $("#sendAgain").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
+    if (!saved) $("#confirmBox").style.display = "block";   // sin base de datos configurada: el registro se confirma por WhatsApp
+    e.target.style.display = "none"; $("#okBox").classList.add("show"); $("#okBox").scrollIntoView({ behavior:"smooth", block:"center" });
+    if (CONFIG.whatsappGroup) setTimeout(() => { $("#waModal").hidden = false; document.body.style.overflow = "hidden"; $("#wamGo").focus(); }, 650);
+  });
+}
+
+// cuenta regresiva
+const T = new Date(CONFIG.charla).getTime(), pad = n => String(n).padStart(2,"0");
+function tick(){ const el = document.getElementById("cd-d"); if (!el) return; let d = Math.max(0, T - Date.now()); const D = Math.floor(d/864e5); d -= D*864e5; const H = Math.floor(d/36e5); d -= H*36e5; const M = Math.floor(d/6e4); d -= M*6e4;
+  el.textContent = pad(D); $("#cd-h").textContent = pad(H); $("#cd-m").textContent = pad(M); $("#cd-s").textContent = pad(Math.floor(d/1e3)); }
+setInterval(tick, 1000);
+
+$("#waf").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("Hola, quiero información sobre Escala de Cresca.");
+document.getElementById("lang").addEventListener("click", e => { const l = e.target.dataset.l; if (!l) return; L = l; try { localStorage.setItem("cresca-lang", l); } catch(x){} render(); tick(); });
+render(); tick();
+}
+</script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-blog]");if(!a)return;var l="es";try{var x=localStorage.getItem("cresca-lang");if(x&&/^(es|en|pt|fr)$/.test(x))l=x;}catch(_){}a.setAttribute("href","../blog/"+l+"/");},true);</script>
+</body>
+</html>

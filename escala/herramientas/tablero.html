@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablero de Crecimiento · Escala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/escala.css">
+<style>
+.grid-data{border-collapse:separate;border-spacing:0;min-width:1100px}
+.grid-data th,.grid-data td{padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.grid-data td input,.grid-data td select{padding:7px 8px;font-size:14px;border-radius:8px}
+.grid-data td input.num{width:78px;text-align:right;font-family:"JetBrains Mono",monospace}
+.grid-data td input.name{width:200px}
+.grid-data td .unit{width:70px}
+.sticky{position:sticky;left:0;background:var(--bg);z-index:2}
+.del{background:none;border:0;color:var(--naranja);font-size:18px;cursor:pointer;width:32px;height:32px}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.charts{grid-template-columns:1fr}}
+.ch{border:1px solid rgba(11,15,20,.12);border-radius:12px;padding:12px;break-inside:avoid;page-break-inside:avoid}
+.ch .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.persp{font-family:"JetBrains Mono",monospace;font-size:10.5px;text-transform:uppercase;font-weight:700;padding:2px 8px;border-radius:999px}
+.k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:700px){.k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.k div{border:1px solid rgba(11,15,20,.12);border-radius:12px;padding:10px 12px}
+.k b{display:block;font-family:"JetBrains Mono",monospace;font-size:24px}
+.avoid{break-inside:avoid;page-break-inside:avoid}
+</style>
+</head>
+<body>
+<main class="tool"><div class="wrap">
+  <span class="eyebrow">Herramienta 5 · Integración · Balanced scorecard</span>
+  <h1 style="margin:10px 0 12px">Tablero de Crecimiento</h1>
+  <p class="lead">Define tus indicadores, ponles meta y llena el dato real cada mes durante 12 meses. El tablero grafica cada indicador contra su meta, marca en verde, ámbar o rojo cómo vas, y lo descargas en PDF para tu reunión mensual.</p>
+
+  <div class="card no-print" style="margin-top:22px">
+    <div class="grid g4">
+      <div><label for="empresa">Empresa</label><input id="empresa" placeholder="Tu empresa"></div>
+      <div><label for="inicio">Primer mes</label><input id="inicio" type="month" value="2027-01"></div>
+      <div><label for="preset">Agregar indicador sugerido</label><select id="preset"><option value="">Elige uno…</option></select></div>
+      <div style="display:flex;align-items:flex-end;gap:8px"><button class="btn" id="add" type="button">+ Indicador propio</button></div>
+    </div>
+    <p class="small" style="margin-top:10px">Los datos se guardan en este navegador. Usa «Respaldo» para guardarlos en un archivo y abrirlos en otra computadora.</p>
+  </div>
+
+  <div class="scroll card no-print" style="margin-top:14px;padding:10px">
+    <table class="grid-data" id="data"></table>
+  </div>
+
+  <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0">
+    <button class="btn btn-lima" id="pdfBtn">Descargar PDF</button>
+    <button class="btn" id="csvBtn">Descargar Excel (CSV)</button>
+    <button class="btn" id="jsonBtn">Respaldo (.json)</button>
+    <label class="btn" style="margin:0">Abrir respaldo<input type="file" id="importFile" accept="application/json" hidden></label>
+  </div>
+
+  <div class="report" id="report"></div>
+</div></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="../assets/escala.js"></script>
+<script>
+{
+const E = ESCALA; E.header("Tablero");
+const PERSP = { fin:["Finanzas","#C6F432","#0B0F14"], cli:["Clientes","#5B7CFF","#fff"], pro:["Procesos","#2BC4B6","#0B0F14"], eq:["Equipo y aprendizaje","#9B7BFF","#fff"] };
+const PRESETS = [
+  ["Ventas del mes","fin","US$",20000,1],["Margen bruto","fin","%",40,1],["Caja disponible","fin","US$",15000,1],
+  ["Clientes nuevos","cli","#",8,1],["Ticket promedio","cli","US$",900,1],["Clientes que recompran","cli","%",35,1],["NPS (satisfacción)","cli","pts",50,1],
+  ["Reuniones de venta","pro","#",20,1],["Tasa de cierre","pro","%",25,1],["Días para enviar propuesta","pro","días",2,0],["Tareas automatizadas","pro","#",3,1],
+  ["Horas del dueño en operación (semana)","eq","h",20,0],["Cumplimiento de metas del equipo","eq","%",80,1],["Personas capacitadas","eq","#",2,1]
+];
+document.getElementById("preset").innerHTML += PRESETS.map((p,i) => '<option value="'+i+'">'+p[0]+' ('+PERSP[p[1]][0]+')</option>').join("");
+
+const SAVE = "escala_tablero_v1";
+let st = E.store(SAVE) || { empresa:"", inicio:"2027-01", kpis:[
+  { n:"Ventas del mes", p:"fin", u:"US$", meta:20000, up:1, v:Array(12).fill("") },
+  { n:"Clientes nuevos", p:"cli", u:"#", meta:8, up:1, v:Array(12).fill("") },
+  { n:"Tasa de cierre", p:"pro", u:"%", meta:25, up:1, v:Array(12).fill("") },
+  { n:"Horas del dueño en operación (semana)", p:"eq", u:"h", meta:20, up:0, v:Array(12).fill("") } ] };
+const ses = E.empresa(); if (ses && ses.empresa && !st.empresa) st.empresa = ses.empresa;
+document.getElementById("empresa").value = st.empresa; document.getElementById("inicio").value = st.inicio;
+
+function months(){
+  const [y,m] = (st.inicio || "2027-01").split("-").map(Number);
+  return Array.from({length:12}, (_,i) => { const d = new Date(y, m-1+i, 1); return d.toLocaleDateString("es-PE",{month:"short",year:"2-digit"}).replace(".",""); });
+}
+function save(){ E.store(SAVE, st); }
+const num = x => x === "" || x == null || isNaN(Number(x)) ? null : Number(x);
+function status(k, val){
+  if (val == null || !k.meta) return null;
+  const r = k.up ? val / k.meta : (val === 0 ? 2 : k.meta / val);
+  return r >= 1 ? ["En meta","#7FAE00"] : r >= 0.8 ? ["Cerca","#FF9F45"] : ["Bajo meta","#E5484D"];
+}
+function fmt(x, u){ if (x == null) return "—"; const s = Number(x).toLocaleString("es-PE",{maximumFractionDigits:1}); return u === "US$" ? "US$ " + s : u === "%" ? s + "%" : s + (u && u !== "#" ? " " + u : ""); }
+
+function drawTable(){
+  const M = months();
+  let h = '<thead><tr><th class="sticky">Indicador</th><th>Perspectiva</th><th>Unidad</th><th>Meta mensual</th><th>Sentido</th>' + M.map(m => '<th>'+m+'</th>').join("") + '<th></th></tr></thead><tbody>';
+  st.kpis.forEach((k,i) => {
+    h += '<tr><td class="sticky"><input class="name" data-i="'+i+'" data-f="n" value="'+E.esc(k.n)+'"></td>' +
+      '<td><select data-i="'+i+'" data-f="p">' + Object.entries(PERSP).map(([key,p]) => '<option value="'+key+'"'+(k.p===key?" selected":"")+'>'+p[0]+'</option>').join("") + '</select></td>' +
+      '<td><input class="unit" data-i="'+i+'" data-f="u" value="'+E.esc(k.u)+'"></td>' +
+      '<td><input class="num" type="number" data-i="'+i+'" data-f="meta" value="'+E.esc(k.meta)+'"></td>' +
+      '<td><select data-i="'+i+'" data-f="up"><option value="1"'+(k.up?" selected":"")+'>Más es mejor</option><option value="0"'+(!k.up?" selected":"")+'>Menos es mejor</option></select></td>' +
+      k.v.map((val,j) => '<td><input class="num" type="number" step="any" data-i="'+i+'" data-m="'+j+'" value="'+E.esc(val)+'" aria-label="'+E.esc(k.n)+' '+M[j]+'"></td>').join("") +
+      '<td><button class="del" data-del="'+i+'" title="Quitar indicador" aria-label="Quitar indicador">×</button></td></tr>';
+  });
+  document.getElementById("data").innerHTML = h + '</tbody>';
+}
+
+function chart(k){
+  const W = 420, H = 170, P = { l:46, r:10, t:12, b:26 };
+  const vals = k.v.map(num), M = months();
+  const all = vals.filter(x => x != null).concat(k.meta ? [Number(k.meta)] : []);
+  if (!all.length) return '<div class="small" style="padding:30px 0;text-align:center">Aún sin datos</div>';
+  let max = Math.max(...all) * 1.15, min = Math.min(0, ...all); if (max === min) max = min + 1;
+  const x = i => P.l + i * (W - P.l - P.r) / 11, y = v => P.t + (H - P.t - P.b) * (1 - (v - min) / (max - min));
+  let g = "";
+  [0, .5, 1].forEach(t => { const v = min + (max - min) * t; g += '<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="rgba(11,15,20,.08)"/><text x="'+(P.l-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="10" font-family="JetBrains Mono" fill="rgba(11,15,20,.55)">'+Math.round(v).toLocaleString("es-PE")+'</text>'; });
+  M.forEach((m,i) => { if (i % 2 === 0) g += '<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="rgba(11,15,20,.55)">'+m+'</text>'; });
+  if (k.meta) g += '<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+y(Number(k.meta))+'" y2="'+y(Number(k.meta))+'" stroke="#FF7A45" stroke-dasharray="5 4" stroke-width="1.5"/>';
+  const pts = vals.map((v,i) => v == null ? null : [x(i), y(v)]);
+  let path = "", open = false; pts.forEach(p => { if (!p) { open = false; return; } path += (open ? " L" : " M") + p[0] + " " + p[1]; open = true; });
+  g += '<path d="'+path+'" fill="none" stroke="#3F5600" stroke-width="2.5"/>';
+  pts.forEach((p,i) => { if (p) { const s = status(k, vals[i]); g += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="'+(s?s[1]:"#3F5600")+'" stroke="#fff" stroke-width="1.5"/>'; } });
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" style="width:100%;height:auto" role="img" aria-label="'+E.esc(k.n)+'">'+g+'</svg>';
+}
+
+function drawReport(){
+  const M = months();
+  let last = -1; st.kpis.forEach(k => k.v.forEach((v,j) => { if (num(v) != null && j > last) last = j; }));
+  const sts = st.kpis.map(k => status(k, last >= 0 ? num(k.v[last]) : null));
+  const cnt = c => sts.filter(s => s && s[0] === c).length;
+  let r = E.reportHead("Tablero de Crecimiento");
+  r += '<h2>' + E.esc(st.empresa || "Tu empresa") + '</h2><p class="small">Periodo: ' + M[0] + ' a ' + M[11] + (last >= 0 ? ' · Último mes con datos: ' + M[last] : ' · Aún sin datos') + '</p>';
+  r += '<div class="k avoid"><div><span class="small">Indicadores</span><b>' + st.kpis.length + '</b></div><div><span class="small">En meta</span><b style="color:#5c8a00">' + cnt("En meta") + '</b></div><div><span class="small">Cerca</span><b style="color:#d9770a">' + cnt("Cerca") + '</b></div><div><span class="small">Bajo meta</span><b style="color:#E5484D">' + cnt("Bajo meta") + '</b></div></div>';
+  r += '<div class="charts">' + st.kpis.map((k,i) => { const p = PERSP[k.p] || PERSP.fin, s = sts[i], lv = last >= 0 ? num(k.v[last]) : null;
+    return '<div class="ch"><div class="top"><div><b>' + E.esc(k.n) + '</b><div class="small">Meta: ' + fmt(num(k.meta), k.u) + ' · ' + (k.up ? "más es mejor" : "menos es mejor") + '</div></div><span class="persp" style="background:' + p[1] + ';color:' + p[2] + '">' + p[0] + '</span></div>' +
+      '<div style="margin:6px 0 2px;font-family:JetBrains Mono;font-weight:700">' + fmt(lv, k.u) + (s ? ' <span class="pill" style="background:' + s[1] + ';color:#fff">' + s[0] + '</span>' : '') + '</div>' + chart(k) + '</div>'; }).join("") + '</div>';
+  r += '<h3 style="margin-top:18px">Datos</h3><div><table style="font-size:8.5px;table-layout:fixed"><thead><tr><th>Indicador</th>' + M.map(m => '<th>' + m + '</th>').join("") + '</tr></thead><tbody>' +
+    st.kpis.map(k => '<tr><td>' + E.esc(k.n) + '</td>' + k.v.map(v => '<td class="mono">' + (num(v) == null ? "" : Number(v).toLocaleString("es-PE")) + '</td>').join("") + '</tr>').join("") + '</tbody></table></div>';
+  r += '<p class="small" style="margin-top:10px">Línea punteada naranja: meta. Puntos: verde en meta, ámbar entre 80% y 99% de la meta, rojo por debajo del 80%.</p>' + E.reportFoot();
+  document.getElementById("report").innerHTML = r;
+}
+function all(){ drawTable(); drawReport(); save(); }
+
+document.getElementById("data").addEventListener("input", e => {
+  const t = e.target, i = t.dataset.i; if (i == null) return;
+  if (t.dataset.m != null) st.kpis[i].v[t.dataset.m] = t.value;
+  else { const f = t.dataset.f; st.kpis[i][f] = f === "up" ? Number(t.value) : f === "meta" ? t.value : t.value; }
+  drawReport(); save();
+});
+document.getElementById("data").addEventListener("change", e => { if (e.target.dataset.f === "p" || e.target.dataset.f === "up") { drawReport(); save(); } });
+document.getElementById("data").addEventListener("click", e => { const d = e.target.dataset.del; if (d != null) { st.kpis.splice(Number(d),1); all(); } });
+document.getElementById("add").addEventListener("click", () => { st.kpis.push({ n:"Nuevo indicador", p:"fin", u:"#", meta:"", up:1, v:Array(12).fill("") }); all(); });
+document.getElementById("preset").addEventListener("change", e => { const p = PRESETS[e.target.value]; if (!p) return; st.kpis.push({ n:p[0], p:p[1], u:p[2], meta:p[3], up:p[4], v:Array(12).fill("") }); e.target.value = ""; all(); });
+document.getElementById("empresa").addEventListener("input", e => { st.empresa = e.target.value; drawReport(); save(); });
+document.getElementById("inicio").addEventListener("change", e => { st.inicio = e.target.value || "2027-01"; all(); });
+document.getElementById("pdfBtn").addEventListener("click", () => E.pdf(document.getElementById("report"), "tablero-crecimiento-" + E.slug(st.empresa) + ".pdf"));
+document.getElementById("csvBtn").addEventListener("click", () => {
+  const M = months(), q = s => '"' + String(s).replace(/"/g,'""') + '"';
+  const rows = [["Indicador","Perspectiva","Unidad","Meta","Sentido"].concat(M)].concat(st.kpis.map(k => [k.n, PERSP[k.p][0], k.u, k.meta, k.up ? "Más es mejor" : "Menos es mejor"].concat(k.v)));
+  E.download("tablero-" + E.slug(st.empresa) + ".csv", "﻿" + rows.map(r => r.map(q).join(";")).join("\n"), "text/csv");
+});
+document.getElementById("jsonBtn").addEventListener("click", () => E.download("tablero-" + E.slug(st.empresa) + ".json", JSON.stringify(st, null, 2), "application/json"));
+document.getElementById("importFile").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
+  rd.onload = () => { try { const o = JSON.parse(rd.result); if (!Array.isArray(o.kpis)) throw 0; o.kpis.forEach(k => { k.v = (k.v || []).concat(Array(12).fill("")).slice(0,12); }); st = o;
+    document.getElementById("empresa").value = st.empresa || ""; document.getElementById("inicio").value = st.inicio || "2027-01"; all(); E.toast("Respaldo cargado"); } catch (x) { E.toast("Archivo no válido"); } };
+  rd.readAsText(f);
+});
+all();
+}
+</script>
+</body>
+</html>

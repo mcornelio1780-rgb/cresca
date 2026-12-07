@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Portal Escala · powered by Cresca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/escala.css">
+<style>
+.login{max-width:440px;margin:60px auto}
+.ses{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-top:10px}
+@media(max-width:700px){.ses{grid-template-columns:1fr}}
+.ses.off{opacity:.55}
+.ses .d{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--acc);font-size:13px}
+.mats{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.mats a{font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none}
+.mats a.live{background:var(--lima);color:var(--noche);border-color:var(--lima);font-weight:800}
+.tools a{text-decoration:none}
+.tools .card:hover{border-color:var(--acc)}
+.prog{height:12px;border-radius:999px;background:var(--line);overflow:hidden}.prog span{display:block;height:100%;background:var(--lima)}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html"><span id="logo"></span><span class="wordmark">cresca</span><span class="sub">Escala · Portal</span></a>
+  <nav class="topnav"><a class="btn" href="perfil.html" id="perfilBtn" style="display:none">👤 Mi perfil</a><a class="btn" href="index.html">Programa</a><button class="btn" id="salir" style="display:none">Salir</button><button class="theme" id="themeBtn" aria-label="Tema">◐</button></nav>
+</div></header>
+
+<main class="wrap" style="padding-bottom:70px">
+  <section id="loginBox" class="login card">
+    <span class="eyebrow">Soy parte del programa</span>
+    <h2 style="margin:8px 0 6px">Ingresa a Escala</h2>
+    <p class="small">Usa el usuario y la contraseña de tu empresa que te enviamos al inscribirte.</p>
+    <form id="loginForm" style="margin-top:16px">
+      <label for="u">Usuario de la empresa</label><input id="u" autocomplete="username" autocapitalize="none" required>
+      <label for="p" style="margin-top:12px">Contraseña</label><input id="p" type="password" autocomplete="current-password" required>
+      <button class="btn btn-lima" style="width:100%;margin-top:16px">Ingresar</button>
+      <p class="small" id="lerr" style="color:var(--naranja);margin-top:10px;min-height:18px"></p>
+    </form>
+    <p class="small">¿Olvidaste tu contraseña? <a id="help" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+  </section>
+
+  <section id="dash" style="display:none;padding-top:34px">
+    <span class="eyebrow" id="coh"></span>
+    <h1 style="margin:8px 0 6px" id="hola"></h1>
+    <p class="lead" id="anuncio"></p>
+    <a href="perfil.html" id="pfBanner" class="card" style="display:none;margin-top:16px;text-decoration:none;border-color:var(--lima)"><div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><b>👤 Completa tu perfil de representante</b><p class="small">Lo usamos en tus reportes PDF y en tu certificado. Te falta <span id="pfMiss"></span>.</p></div><span class="btn btn-lima">Completar perfil →</span></div></a>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card"><span class="small">Sesiones disponibles</span><div class="mono" style="font-size:30px;font-weight:700;color:var(--acc)" id="kAct"></div><div class="prog" style="margin-top:8px"><span id="kBar"></span></div></div>
+      <div class="card"><span class="small">Próxima sesión</span><div style="font-weight:800;margin-top:4px" id="kNext"></div></div>
+      <div class="card"><span class="small">Limly · cortesía</span><div style="margin-top:4px" id="kLimly"></div></div>
+    </div>
+
+    <h2 style="margin-top:36px">Herramientas Escala</h2>
+    <p class="small">Se abren con el nombre de tu empresa ya cargado. Lo que llenas se guarda solo, en este navegador: puedes dejar una herramienta a la mitad y seguir otro día. Descarga tus PDF para conservarlos.</p>
+    <div class="grid g4 tools" style="margin-top:14px">
+      <a href="herramientas/diagnostico.html"><div class="card"><span class="eyebrow">E</span><h3 style="margin-top:6px">Diagnóstico Escala</h3><p class="small">Puntaje, radar y cuellos de botella.</p></div></a>
+      <a href="herramientas/lienzo.html"><div class="card"><span class="eyebrow">S</span><h3 style="margin-top:6px">Lienzo de valor</h3><p class="small">Tu propuesta de valor en tiempo real.</p></div></a>
+      <a href="herramientas/mensajes.html"><div class="card"><span class="eyebrow">C</span><h3 style="margin-top:6px">Mensajes</h3><p class="small">LinkedIn y WhatsApp por situación.</p></div></a>
+      <a href="herramientas/pipeline.html"><div class="card"><span class="eyebrow">A</span><h3 style="margin-top:6px">Pipeline</h3><p class="small">Tu CRM simple con pronóstico.</p></div></a>
+      <a href="herramientas/material.html?d=playbook"><div class="card"><span class="eyebrow">A · PDF</span><h3 style="margin-top:6px">Playbook de Ventas</h3><p class="small">Guiones, objeciones y propuesta.</p></div></a>
+      <a href="herramientas/material.html?d=manual"><div class="card"><span class="eyebrow">L · PDF</span><h3 style="margin-top:6px">Manual de Rutinas</h3><p class="small">Roles, reuniones y delegación.</p></div></a>
+      <a href="herramientas/prompts.html"><div class="card"><span class="eyebrow">IA</span><h3 style="margin-top:6px">Prompts Escala</h3><p class="small">23 prompts personalizados.</p></div></a>
+      <a href="herramientas/tablero.html"><div class="card"><span class="eyebrow">▲</span><h3 style="margin-top:6px">Tablero de Crecimiento</h3><p class="small">12 meses de indicadores y gráficos.</p></div></a>
+    </div>
+
+    <h2 style="margin-top:36px">Sesiones</h2>
+    <p class="small">Cada sesión se activa el día que ocurre. Ahí encuentras el enlace de Zoom, la grabación y los materiales.</p>
+    <div id="sesiones"></div>
+  </section>
+</main>
+<script src="assets/escala.js"></script>
+<script>
+{
+const E = ESCALA; document.getElementById("logo").innerHTML = E.logo(); document.querySelector("#logo svg").style.cssText = "width:28px;height:28px"; E.theme();
+let DATA = null;
+async function load(){ const r = await fetch("escala.json?v=" + Date.now(), { cache:"no-store" }); if (!r.ok) throw new Error("No se pudo cargar el programa"); DATA = await r.json(); return DATA; }
+async function sha(t){ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join(""); }
+const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("es-PE", { weekday:"short", day:"2-digit", month:"short" });
+
+function show(ses){
+  document.getElementById("loginBox").style.display = "none"; document.getElementById("dash").style.display = "block"; document.getElementById("salir").style.display = "inline-flex"; document.getElementById("perfilBtn").style.display = "inline-flex";
+  { const pf = E.perfil() || {}, req = ["nombres","apellidos","cargo","email","whatsapp","empresa_nombre","rubro","ciudad"], miss = req.filter(k => !pf[k]).length;
+    document.getElementById("hola").textContent = "Hola, " + ses.empresa;
+    if (miss) { document.getElementById("pfBanner").style.display = "block"; document.getElementById("pfMiss").textContent = Math.round(miss / req.length * 100) + "% de los datos"; }
+    else { document.getElementById("hola").textContent = "Hola, " + pf.nombres + " · " + ses.empresa; } }
+  document.getElementById("coh").textContent = DATA.programa + " · " + DATA.cohorte;
+    document.getElementById("anuncio").textContent = DATA.anuncio || "";
+  const demo = ses.demo === true;
+  const S = demo ? DATA.sesiones.map((s,i) => i < 4 ? Object.assign({}, s, { activa:true, zoom:"#demo", grabacion: i < 3 ? "#demo" : "" }) : s) : DATA.sesiones;
+  if (demo) document.getElementById("anuncio").textContent = "Cuenta de demostración: así ve el portal una empresa inscrita en la semana 2. Las sesiones 1 a 4 están activadas como ejemplo.";
+  const act = S.filter(s => s.activa).length;
+  document.getElementById("kAct").textContent = act + " / " + S.length; document.getElementById("kBar").style.width = (act / S.length * 100) + "%";
+  const today = new Date().toISOString().slice(0,10), nx = demo ? S[4] : S.find(s => s.fecha >= today);
+  document.getElementById("kNext").textContent = nx ? fmt(nx.fecha) + " · " + nx.titulo : "Programa completado 🎓";
+  const lm = DATA.limly || {};
+  document.getElementById("kLimly").innerHTML = (lm.codigo ? 'Tu código: <b class="mono">' + E.esc(lm.codigo) + '</b><br>' : '<span class="small">El código se publica en la semana 6.</span><br>') + (lm.url ? '<a href="' + E.esc(lm.url) + '" target="_blank" rel="noopener">Abrir Limly →</a>' : '');
+  document.getElementById("sesiones").innerHTML = S.map(s => {
+    const mats = (s.activa ? [s.zoom ? '<a class="live" href="' + E.esc(s.zoom) + '" target="_blank" rel="noopener">Entrar a la sesión</a>' : '', s.grabacion ? '<a href="' + E.esc(s.grabacion) + '" target="_blank" rel="noopener">▶ Grabación</a>' : ''].concat((s.materiales || []).map(m => '<a href="' + E.esc(m.url) + '" target="_blank" rel="noopener">' + E.esc(m.t) + '</a>')) : []).filter(Boolean).join("");
+    return '<div class="ses ' + (s.activa ? "" : "off") + '"><div><div class="d">' + fmt(s.fecha) + '</div><div class="small">Semana ' + s.semana + '</div></div><div><span class="chip">' + E.esc(s.tipo) + '</span> <b>' + E.esc(s.titulo) + '</b>' + (mats ? '<div class="mats">' + mats + '</div>' : '') + '</div><div class="small">' + (s.activa ? "✅ Disponible" : "🔒 Se activa el " + fmt(s.fecha)) + '</div></div>';
+  }).join("");
+}
+
+document.getElementById("loginForm").addEventListener("submit", async e => {
+  e.preventDefault(); const err = document.getElementById("lerr"); err.textContent = "";
+  const u = document.getElementById("u").value.trim().toLowerCase(), p = document.getElementById("p").value;
+  try {
+    await load();
+    const c = (DATA.empresas || []).find(x => x.usuario.toLowerCase() === u && x.activa !== false);
+    if (!c || (await sha(c.salt + p)) !== c.hash) { err.textContent = "Usuario o contraseña incorrectos."; return; }
+    const ses = { usuario: c.usuario, empresa: c.empresa, demo: c.demo === true };
+    sessionStorage.setItem("escala_session", JSON.stringify(ses)); show(ses);
+  } catch (x) { err.textContent = x.message || "No se pudo ingresar. Intenta de nuevo."; }
+});
+document.addEventListener("click", e => { const a = e.target.closest('a[href="#demo"]'); if (a) { e.preventDefault(); E.toast("En la cuenta de demostración este enlace es de ejemplo."); } });
+document.getElementById("salir").addEventListener("click", () => { sessionStorage.removeItem("escala_session"); location.reload(); });
+(async () => {
+  try { await load(); document.getElementById("help").href = "https://wa.me/" + (DATA.soporteWhatsapp || "51995422760") + "?text=" + encodeURIComponent("Hola, olvidé mi contraseña del portal Escala."); } catch(e) {}
+  const s = E.empresa(); if (s && DATA) { const c = DATA.empresas.find(x => x.usuario === s.usuario && x.activa !== false); if (c) show(s); else sessionStorage.removeItem("escala_session"); }
+})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompts Escala · powered by Cresca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/escala.css">
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.filters button{font:inherit;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer;min-height:40px}
+.filters button.on{background:var(--lima);color:var(--noche);border-color:var(--lima)}
+.pr{display:flex;flex-direction:column;gap:10px}
+.pr pre{white-space:pre-wrap;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.55;background:rgba(11,15,20,.25);padding:14px;border-radius:12px;border:1px solid var(--line)}
+[data-theme="light"] .pr pre{background:#F4F2EC}
+.why{font-size:14px;color:var(--muted);border-left:3px solid var(--lima);padding:4px 0 4px 10px}
+.pr pre{max-height:420px;overflow:auto}
+.tagL{font-family:"Bricolage Grotesque",sans-serif;font-size:28px;color:var(--acc);line-height:1}
+</style>
+</head>
+<body>
+<main class="tool"><div class="wrap">
+  <span class="eyebrow">Herramienta 6 · Paso A · Automatización con IA</span>
+  <h1 style="margin:10px 0 12px">Biblioteca de Prompts Escala</h1>
+  <p class="lead">Prompts completos para ChatGPT, Claude o Gemini, ordenados por paso del método. Cada uno tiene tres partes: el contexto de tu empresa, la tarea paso a paso y el formato de respuesta. Completa tus datos una vez y todos se personalizan. Reemplaza lo que está entre corchetes con tu información antes de enviarlo.</p>
+
+  <div class="card" style="margin-top:20px">
+    <div class="grid g4">
+      <div><label for="v_empresa">Empresa</label><input id="v_empresa" placeholder="Mi empresa"></div>
+      <div><label for="v_rubro">Rubro</label><input id="v_rubro" placeholder="Ej.: servicios de limpieza B2B"></div>
+      <div><label for="v_cliente">Cliente ideal</label><input id="v_cliente" placeholder="Ej.: gerentes de administración de oficinas"></div>
+      <div><label for="v_oferta">Oferta principal</label><input id="v_oferta" placeholder="Ej.: limpieza mensual con supervisión"></div>
+    </div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid g2" id="list"></div>
+</div></main>
+<script src="../assets/escala.js"></script>
+<script src="../assets/prompts-data.js"></script>
+<script>
+{
+const E = ESCALA; E.header("Prompts");
+const P = window.ESCALA_PROMPTS.map(x => [x.k, x.t, x.p, x.why]);
+const LBL = { E:"E · Evidencia", S:"S · Segmento y oferta", C:"C · Captación", A:"A · Acuerdo", L:"L · Liderazgo", IA:"A · Automatización con IA" };
+const VARS = ["empresa","rubro","cliente","oferta"], SAVE = "escala_prompts_vars";
+const sv = E.store(SAVE) || {}; const ses = E.empresa();
+VARS.forEach(k => { const el = document.getElementById("v_" + k); el.value = sv[k] || (k === "empresa" && ses ? ses.empresa : ""); });
+let filter = "all";
+document.getElementById("filters").innerHTML = '<button data-f="all" class="on">Todos</button>' + Object.entries(LBL).map(([k,l]) => '<button data-f="'+k+'">'+l+'</button>').join("");
+function fill(t){ return VARS.reduce((s,k) => s.replaceAll("{"+k+"}", document.getElementById("v_"+k).value.trim() || "["+k.toUpperCase()+"]"), t); }
+function render(){
+  document.getElementById("list").innerHTML = P.map((p,i) => (filter === "all" || filter === p[0]) ?
+    '<div class="card pr"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><span class="small">'+LBL[p[0]]+'</span><h3>'+p[1]+'</h3></div><button class="btn btn-lima" data-c="'+i+'">Copiar</button></div><div class="why"><b>Por qué funciona:</b> '+E.esc(p[3])+'</div><pre>'+E.esc(fill(p[2]))+'</pre></div>' : "").join("");
+}
+document.getElementById("filters").addEventListener("click", e => { const f = e.target.dataset.f; if (!f) return; filter = f; document.querySelectorAll("#filters button").forEach(b => b.classList.toggle("on", b.dataset.f === f)); render(); });
+document.getElementById("list").addEventListener("click", e => { const i = e.target.dataset.c; if (i != null) E.copy(fill(P[i][2])); });
+VARS.forEach(k => document.getElementById("v_"+k).addEventListener("input", () => { const o = {}; VARS.forEach(x => o[x] = document.getElementById("v_"+x).value); E.store(SAVE, o); render(); }));
+render();
+}
+</script>
+</body>
+</html>

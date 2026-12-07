@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material Escala · powered by Cresca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/escala.css">
+<style>
+.mhead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:start;margin-top:8px}
+@media(max-width:900px){.mhead{grid-template-columns:1fr}}
+.toc{display:grid;gap:8px;margin-top:14px}
+.toc>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.toc b.n{font-family:"JetBrains Mono",monospace;color:var(--acc)}
+.toc span{display:block;font-size:14px;color:var(--muted)}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:16px}
+.pg{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;cursor:zoom-in;position:relative}
+.pg img{display:block;width:100%;height:auto}
+.pg i{position:absolute;left:8px;bottom:8px;font-style:normal;font-family:"JetBrains Mono",monospace;font-size:12px;background:#0B0F14;color:#F4F2EC;padding:3px 8px;border-radius:999px}
+.lb{position:fixed;inset:0;background:rgba(11,15,20,.92);display:none;z-index:80;overflow:auto;padding:20px}
+.lb.show{display:block}
+.lb img{display:block;max-width:900px;width:100%;margin:0 auto;border-radius:8px}
+.lb .bar{max-width:900px;margin:0 auto 12px;display:flex;justify-content:space-between;gap:10px}
+.stat{font-family:"JetBrains Mono",monospace;font-size:28px;font-weight:700;color:var(--acc)}
+</style>
+</head>
+<body>
+<main class="tool"><div class="wrap">
+  <span class="eyebrow" id="eb"></span>
+  <h1 style="margin:10px 0 8px" id="tt"></h1>
+  <div class="mhead">
+    <div>
+      <p class="lead" id="lead"></p>
+      <div class="grid g3" style="margin-top:16px" id="stats"></div>
+      <h3 style="margin-top:22px">Qué contiene</h3>
+      <div class="toc" id="toc"></div>
+    </div>
+    <div class="card" style="position:sticky;top:84px">
+      <span class="eyebrow">Descarga</span>
+      <h3 style="margin:6px 0">PDF de marca Escala</h3>
+      <p class="small" id="how"></p>
+      <button class="btn btn-lima" id="dl" style="width:100%;margin-top:14px">⬇ Descargar PDF</button>
+      <a class="btn" id="open" target="_blank" rel="noopener" style="width:100%;margin-top:10px">Abrir en otra pestaña</a>
+      <p class="small" style="margin-top:12px">Si tu navegador no descarga, usa «Abrir en otra pestaña» y guarda desde ahí.</p>
+    </div>
+  </div>
+  <h2 style="margin-top:36px">Vista previa</h2>
+  <p class="small">Toca una página para verla en grande.</p>
+  <div class="pages" id="pages"></div>
+</div></main>
+<div class="lb" id="lb" role="dialog" aria-label="Página"><div class="bar"><button class="btn" id="prev">← Anterior</button><button class="btn btn-lima" id="close">Cerrar</button><button class="btn" id="next">Siguiente →</button></div><img id="lbimg" alt=""></div>
+<script src="../assets/escala.js"></script>
+<script>
+{
+const DOCS = {
+  playbook: { eb:"Material del paso A · Acuerdo", t:"Playbook de Ventas Escala", file:"playbook-ventas-escala.pdf", prev:"playbook-", pad:2, n:11, title:"Playbook",
+    lead:"El manual que usa cualquier persona que vende en tu empresa: de la primera conversación al cobro. Trae guiones, plantillas y adaptaciones por tipo de empresa. En la sesión de Acuerdo lo adaptas a tu negocio y lo completas con tus datos.",
+    stats:[["11","páginas"],["12","capítulos"],["10","objeciones resueltas"]],
+    how:"Imprímelo o compártelo con tu equipo comercial. Llena las hojas de trabajo del capítulo 12 antes de la clínica.",
+    toc:[["01","Etapas del proceso","Saber en qué punto está cada oportunidad y qué la hace avanzar"],["02","Cliente ideal","Dejar de perder tiempo con quien no va a comprar"],["03","Calificación NDPT","Decidir en 10 minutos si vale la pena seguir"],["04","Guion de diagnóstico","Conducir una reunión de venta sin improvisar"],["05","Solución y precio","Hablar de dinero sin miedo"],["06","Objeciones","Responder las 10 objeciones más comunes"],["07","Propuesta","Enviar propuestas en menos de 48 horas con un formato fijo"],["08","Seguimiento y cierre","No perder ventas por olvido"],["09","Del sí al cobro","Arrancar bien con el cliente nuevo"],["10","Métricas del embudo","Saber dónde se cae la venta"],["11","Adaptaciones","Servicios, comercio, B2C, tecnología e industria"],["12","Hojas de trabajo","Completar tu propia versión"]] },
+  manual: { eb:"Material del paso L · Liderazgo y equipo", t:"Manual de Organización y Rutinas", file:"manual-organizacion-rutinas-escala.pdf", prev:"manual-", pad:1, n:6, title:"Manual",
+    lead:"El sistema operativo de tu empresa: roles claros, metas por persona y un ritmo de reuniones para que el negocio avance aunque no estés en todo. Con agendas, actas y plantillas listas para usar.",
+    stats:[["6","páginas"],["7","piezas del sistema"],["5","niveles de delegación"]],
+    how:"Úsalo en la sesión de Liderazgo. Empieza por el mapa de roles y la reunión semanal de 30 minutos.",
+    toc:[["01","Mapa de roles","Quién responde por cada resultado"],["02","Matriz de decisiones","Quién decide qué, sin consultar"],["03","KPIs por área","3 números por área que todos entienden"],["04","Ritmo de reuniones","Diaria, semanal, mensual y trimestral"],["05","Delegación","5 niveles para soltar sin perder control"],["06","Procesos escritos","Cómo documentar en una página"],["07","Plantillas","Acta, agenda, ficha de rol, incorporación"]] }
+};
+const key = new URLSearchParams(location.search).get("d") === "manual" ? "manual" : "playbook", D = DOCS[key], E = ESCALA;
+E.header(D.title);
+document.title = D.t + " · Escala";
+const $ = id => document.getElementById(id);
+$("eb").textContent = D.eb; $("tt").textContent = D.t; $("lead").textContent = D.lead; $("how").textContent = D.how;
+$("stats").innerHTML = D.stats.map(s => '<div class="card"><div class="stat">'+s[0]+'</div><span class="small">'+s[1]+'</span></div>').join("");
+$("toc").innerHTML = D.toc.map(c => '<div><b class="n">'+c[0]+'</b><div><b>'+E.esc(c[1])+'</b><span>'+E.esc(c[2])+'</span></div></div>').join("");
+const url = "../materiales/" + D.file;
+$("open").href = url;
+const imgs = Array.from({length:D.n}, (_,i) => "../materiales/prev/" + D.prev + String(i+1).padStart(D.pad,"0") + ".jpg");
+$("pages").innerHTML = imgs.map((s,i) => '<div class="pg" data-i="'+i+'"><img loading="lazy" src="'+s+'" alt="Página '+(i+1)+'"><i>'+(i+1)+' / '+D.n+'</i></div>').join("");
+let cur = 0; const show = i => { cur = (i + D.n) % D.n; $("lbimg").src = imgs[cur]; $("lbimg").alt = "Página " + (cur+1); $("lb").classList.add("show"); };
+$("pages").addEventListener("click", e => { const p = e.target.closest(".pg"); if (p) show(+p.dataset.i); });
+$("close").onclick = () => $("lb").classList.remove("show"); $("prev").onclick = () => show(cur-1); $("next").onclick = () => show(cur+1);
+document.addEventListener("keydown", e => { if (!$("lb").classList.contains("show")) return; if (e.key === "Escape") $("close").onclick(); if (e.key === "ArrowRight") show(cur+1); if (e.key === "ArrowLeft") show(cur-1); });
+$("dl").addEventListener("click", async () => {
+  try { E.toast("Preparando descarga…"); const r = await fetch(url); if (!r.ok) throw 0; const b = await r.blob();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([b], {type:"application/pdf"})); a.download = D.file; document.body.appendChild(a); a.click(); a.remove(); }
+  catch (x) { window.open(url, "_blank", "noopener"); }
+});
+}
+</script>
+</body>
+</html>

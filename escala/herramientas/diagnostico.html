@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico Escala · powered by Cresca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/escala.css">
+<style>
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.q{grid-template-columns:1fr}}
+.scale{display:flex;gap:6px}
+.scale label{margin:0}
+.scale input{position:absolute;opacity:0;width:1px;height:1px}
+.scale span{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-weight:700;cursor:pointer}
+.scale input:checked+span{background:var(--lima);color:var(--noche);border-color:var(--lima)}
+.scale input:focus-visible+span{outline:2px solid var(--lima);outline-offset:2px}
+.area-h{display:flex;align-items:baseline;gap:12px;margin-top:8px}
+.area-h .L{font-family:"Bricolage Grotesque",sans-serif;font-size:40px;color:var(--acc);line-height:1}
+.legend-scale{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.weights{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:800px){.weights{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.progress{position:sticky;top:62px;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.progress .bar{background:var(--line)}
+#result{display:none;margin-top:26px}
+.score-big{font-family:"JetBrains Mono",monospace;font-size:64px;font-weight:700;line-height:1}
+.rgrid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){.rgrid{grid-template-columns:1fr}}
+.avoid{break-inside:avoid;page-break-inside:avoid}
+</style>
+</head>
+<body>
+<main class="tool"><div class="wrap">
+  <span class="eyebrow">Herramienta 1 · Paso E · Evidencia</span>
+  <h1 style="margin:10px 0 12px">Diagnóstico Escala</h1>
+  <p class="lead">30 preguntas en 6 áreas. Toma unos 10 minutos. Al final ves tu puntaje de 0 a 100, tus 3 cuellos de botella y qué hacer primero, y puedes descargarlo en PDF.</p>
+
+  <section class="card" style="margin-top:24px">
+    <h3>Tu empresa</h3>
+    <div class="grid g3" style="margin-top:12px">
+      <div><label for="empresa">Empresa</label><input id="empresa" placeholder="Nombre de tu empresa"></div>
+      <div><label for="persona">Tu nombre</label><input id="persona" placeholder="Nombre y apellido"></div>
+      <div><label for="rubro">Rubro</label><input id="rubro" placeholder="Ej.: servicios contables, retail, software"></div>
+      <div><label for="etapa">Etapa</label><select id="etapa"><option>Validando la idea</option><option>Primeras ventas</option><option selected>Creciendo</option><option>Consolidada</option></select></div>
+      <div><label for="equipo">Personas en el equipo</label><select id="equipo"><option>Solo yo</option><option>2 a 5</option><option selected>6 a 20</option><option>21 a 50</option><option>Más de 50</option></select></div>
+      <div><label for="ventas">Ventas mensuales aprox. (US$)</label><input id="ventas" type="number" min="0" placeholder="Ej.: 15000"></div>
+    </div>
+  </section>
+
+  <details class="card" style="margin-top:14px">
+    <summary style="cursor:pointer;font-weight:800">Pesos por área (opcional) · por defecto suman 100</summary>
+    <p class="small" style="margin:8px 0 12px">El peso dice cuánto importa cada área en tu puntaje total. Ajústalo si tu negocio lo pide (por ejemplo, más peso a Captación si tu mayor problema es conseguir clientes).</p>
+    <div class="weights" id="weights"></div>
+    <p class="small" id="wsum" style="margin-top:8px"></p>
+  </details>
+
+  <div class="progress no-print"><div class="small" id="ptext">0 de 30 respondidas</div><div class="bar" style="margin-top:6px"><span id="pbar" style="width:0;background:var(--lima)"></span></div></div>
+  <div class="legend-scale"><span><b>1</b> No existe</span><span><b>2</b> Lo hago a veces</span><span><b>3</b> Existe, pero depende de mí</span><span><b>4</b> Existe y el equipo lo usa</span><span><b>5</b> Está medido y mejora solo</span></div>
+  <form id="quiz"></form>
+
+  <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+    <button class="btn btn-lima" id="calc">Ver mi diagnóstico</button>
+    <button class="btn" id="reset" type="button">Borrar respuestas</button>
+  </div>
+  <p class="small" id="err" style="color:var(--naranja);margin-top:8px"></p>
+
+  <div id="result">
+    <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <button class="btn btn-lima" id="pdfBtn">Descargar PDF</button>
+      <a class="btn" href="lienzo.html">Siguiente: Lienzo de propuesta de valor →</a>
+    </div>
+    <div class="report" id="report"></div>
+  </div>
+</div></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="../assets/escala.js"></script>
+<script>
+{
+const E = ESCALA; E.header("Diagnóstico");
+const AREAS = [
+  { k:"E", n:"Evidencia", w:15, d:"Qué tan bien mides tu negocio.", q:[
+    "Sé cuánto vendí el mes pasado y el margen de cada producto o servicio.",
+    "Reviso mis números al menos una vez por semana.",
+    "Sé cuánto me cuesta conseguir un cliente nuevo.",
+    "Sé qué porcentaje de mis clientes vuelve a comprar.",
+    "Tomo decisiones con datos, no solo con intuición."],
+    rec:{lo:"Empieza por una línea base: ventas, margen y clientes del último trimestre en una sola hoja.", mid:"Pasa de revisar números a fin de mes a una revisión semanal de 15 minutos.", hi:"Usa tus datos para proyectar: escenarios de ventas y caja para 2027."}},
+  { k:"S", n:"Segmento y oferta", w:15, d:"A quién le vendes y qué le ofreces.", q:[
+    "Puedo describir a mi cliente ideal en una frase.",
+    "Sé por qué me compran a mí y no a la competencia.",
+    "Mi oferta principal tiene un precio claro y la vendo igual siempre.",
+    "Revisé mis precios en los últimos 6 meses.",
+    "Digo que no a clientes que no encajan."],
+    rec:{lo:"Habla con tus 5 mejores clientes y escribe por qué te eligieron. Ahí está tu cliente ideal.", mid:"Ordena tu oferta en un producto principal con precio fijo y deja de cotizar todo a medida.", hi:"Prueba un aumento de precio o un paquete premium con clientes nuevos."}},
+  { k:"C", n:"Captación", w:20, d:"Cómo consigues oportunidades nuevas.", q:[
+    "Tengo al menos un canal que me trae clientes todos los meses.",
+    "Sé cuántas reuniones o cotizaciones nuevas tengo por semana.",
+    "Pido referidos de forma ordenada a mis clientes contentos.",
+    "Publico contenido o hago prospección con constancia (LinkedIn, WhatsApp, redes).",
+    "Las ventas no dependen solo de que yo salga a buscar clientes."],
+    rec:{lo:"Elige un solo canal y ponle una meta semanal de conversaciones. Constancia antes que variedad.", mid:"Agrega un sistema de referidos: a quién pedir, cuándo y qué ofrecer a cambio.", hi:"Mide el costo y la conversión de cada canal y duplica el que mejor rinde."}},
+  { k:"A", n:"Acuerdo", w:20, d:"Cómo conviertes oportunidades en ventas.", q:[
+    "Tengo etapas claras desde el primer contacto hasta el cobro.",
+    "Uso un guion o una lista de preguntas en mis reuniones de venta.",
+    "Mis propuestas tienen un formato estándar y salen en menos de 48 horas.",
+    "Hago seguimiento a cada propuesta con fecha y responsable.",
+    "Otra persona del equipo puede cerrar ventas sin mí."],
+    rec:{lo:"Dibuja tus etapas de venta y anota en qué etapa está cada oportunidad abierta hoy.", mid:"Escribe tu playbook: guion, objeciones frecuentes y una plantilla de propuesta.", hi:"Entrena a una segunda persona para cerrar con tu playbook y mide su tasa de cierre."}},
+  { k:"L", n:"Liderazgo y equipo", w:20, d:"Cómo trabaja tu equipo sin ti.", q:[
+    "Cada persona del equipo sabe qué se espera de ella y cómo se mide.",
+    "Tenemos una reunión semanal con metas, decisiones y responsables.",
+    "Puedo ausentarme una semana sin que el negocio se detenga.",
+    "Delego tareas con fecha y reviso resultados, no solo actividades.",
+    "Los procesos clave están escritos en algún lugar."],
+    rec:{lo:"Empieza con una reunión semanal de 30 minutos: metas, avances, decisiones, responsable y fecha.", mid:"Define 3 indicadores por área y quién responde por cada uno.", hi:"Documenta los procesos clave para que una persona nueva los aprenda sin ti."}},
+  { k:"A2", n:"Automatización con IA", w:10, d:"Cuánto trabajo repetitivo te ahorra la tecnología.", q:[
+    "Uso IA (ChatGPT, Claude u otra) en tareas reales del negocio cada semana.",
+    "Tengo respuestas rápidas o plantillas para las preguntas frecuentes de clientes.",
+    "Los seguimientos a clientes se hacen solos o con recordatorios automáticos.",
+    "Mis reportes se arman sin copiar y pegar a mano.",
+    "Sé cuántas horas por semana me toman las tareas repetitivas."],
+    rec:{lo:"Lista tus 5 tareas más repetitivas y prueba la IA en la que más tiempo te quita.", mid:"Crea respuestas rápidas en WhatsApp Business y una plantilla de propuesta con IA.", hi:"Conecta tus herramientas para que los reportes y seguimientos salgan solos."}}
+];
+const SAVE = "escala_diag_v1";
+const saved = E.store(SAVE) || {};
+const ses = E.empresa();
+["empresa","persona","rubro","etapa","equipo","ventas"].forEach(id => { const el = document.getElementById(id); if (saved[id]) el.value = saved[id]; });
+if (ses && ses.empresa && !document.getElementById("empresa").value) document.getElementById("empresa").value = ses.empresa;
+
+// pesos
+const W = saved.w || AREAS.map(a => a.w);
+document.getElementById("weights").innerHTML = AREAS.map((a,i) => '<div><label for="w'+i+'">'+(a.k==="A2"?"A · IA":a.k+" · "+a.n.split(" ")[0])+'</label><input id="w'+i+'" type="number" min="0" max="100" value="'+W[i]+'"></div>').join("");
+function weights(){ return AREAS.map((a,i) => Math.max(0, Number(document.getElementById("w"+i).value) || 0)); }
+function showSum(){ const s = weights().reduce((a,b)=>a+b,0); document.getElementById("wsum").textContent = "Suma de pesos: " + s + (s===100 ? " ✓" : " · se normaliza a 100 automáticamente"); }
+document.getElementById("weights").addEventListener("input", () => { showSum(); persist(); }); showSum();
+
+// preguntas
+let html = "";
+AREAS.forEach((a, ai) => {
+  html += '<div class="card avoid" style="margin-top:14px"><div class="area-h"><span class="L">'+(a.k==="A2"?"A":a.k)+'</span><div><h3>'+a.n+'</h3><div class="small">'+a.d+'</div></div></div>';
+  a.q.forEach((q, qi) => {
+    const name = "q"+ai+"_"+qi;
+    html += '<div class="q"><div>'+(qi+1)+'. '+q+'</div><div class="scale" role="radiogroup" aria-label="'+E.esc(q)+'">' +
+      [1,2,3,4,5].map(v => '<label><input type="radio" name="'+name+'" value="'+v+'"'+(saved[name]==v?" checked":"")+'><span>'+v+'</span></label>').join("") + '</div></div>';
+  });
+  html += '</div>';
+});
+document.getElementById("quiz").innerHTML = html;
+
+function answers(){ const f = new FormData(document.getElementById("quiz")); return Object.fromEntries(f.entries()); }
+function persist(){
+  const o = answers(); ["empresa","persona","rubro","etapa","equipo","ventas"].forEach(id => o[id] = document.getElementById(id).value); o.w = weights(); E.store(SAVE, o);
+  const n = Object.keys(answers()).length; document.getElementById("ptext").textContent = n + " de 30 respondidas"; document.getElementById("pbar").style.width = (n/30*100) + "%";
+}
+document.addEventListener("change", persist); document.addEventListener("input", e => { if (e.target.matches("input:not([type=radio]),select")) persist(); });
+persist();
+
+document.getElementById("reset").addEventListener("click", () => { E.store(SAVE, {}); document.getElementById("quiz").reset(); persist(); E.toast("Respuestas borradas"); });
+
+function level(s){ return s>=80?["Escalable","p-hi"]:s>=60?["En marcha","p-hi"]:s>=40?["En construcción","p-mid"]:["Inicial","p-lo"]; }
+function color(s){ return s>=60?"#7FAE00":s>=40?"#FF7A45":"#E5484D"; }
+
+function radar(scores){
+  const N = scores.length, cx = 150, cy = 150, R = 110;
+  const pt = (i, r) => { const ang = -Math.PI/2 + i*2*Math.PI/N; return [cx + r*Math.cos(ang), cy + r*Math.sin(ang)]; };
+  let g = "";
+  [25,50,75,100].forEach(l => { g += '<polygon points="'+scores.map((_,i)=>pt(i,R*l/100).join(",")).join(" ")+'" fill="none" stroke="rgba(11,15,20,.12)"/>'; });
+  scores.forEach((_,i) => { const p = pt(i,R); g += '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="rgba(11,15,20,.12)"/>'; });
+  g += '<polygon points="'+scores.map((s,i)=>pt(i,R*Math.max(s,3)/100).join(",")).join(" ")+'" fill="rgba(198,244,50,.55)" stroke="#3F5600" stroke-width="2"/>';
+  AREAS.forEach((a,i) => { const p = pt(i,R+24); g += '<text x="'+p[0]+'" y="'+(p[1]+4)+'" text-anchor="middle" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#0B0F14">'+(a.k==="A2"?"IA":a.k)+' '+Math.round(scores[i])+'</text>'; });
+  return '<svg viewBox="0 0 300 300" width="300" height="300" style="width:100%;max-width:300px;height:auto">'+g+'</svg>';
+}
+
+document.getElementById("calc").addEventListener("click", () => {
+  const ans = answers(), err = document.getElementById("err");
+  const missing = 30 - Object.keys(ans).length;
+  if (missing > 0) { err.textContent = "Te faltan " + missing + " preguntas por responder."; return; }
+  err.textContent = "";
+  const w = weights(), ws = w.reduce((a,b)=>a+b,0) || 1;
+  const scores = AREAS.map((a,ai) => { let s = 0; a.q.forEach((_,qi) => s += Number(ans["q"+ai+"_"+qi])); return ((s/5) - 1) / 4 * 100; });
+  const total = scores.reduce((acc,s,i) => acc + s*w[i], 0) / ws;
+  const prio = AREAS.map((a,i) => ({ a, i, s:scores[i], p:(w[i]/ws)*(100-scores[i]) })).sort((x,y) => y.p - x.p);
+  const top = prio.slice(0,3);
+  const [lv, cls] = level(total);
+  const emp = document.getElementById("empresa").value || "Tu empresa";
+  const meta = [document.getElementById("rubro").value, document.getElementById("etapa").value, "Equipo: " + document.getElementById("equipo").value, document.getElementById("ventas").value ? "Ventas mensuales: US$ " + Number(document.getElementById("ventas").value).toLocaleString("es-PE") : ""].filter(Boolean).map(E.esc).join(" · ");
+
+  let r = E.reportHead("Diagnóstico Escala");
+  r += '<h2>'+E.esc(emp)+'</h2><p class="small">'+meta+(document.getElementById("persona").value ? ' · Respondió: '+E.esc(document.getElementById("persona").value) : '')+'</p>';
+  r += '<div class="rgrid avoid" style="margin-top:18px"><div>'+radar(scores)+'</div><div><div class="small">Puntaje Escala</div><div class="score-big">'+Math.round(total)+'<span style="font-size:24px">/100</span></div><span class="pill '+cls+'">'+lv+'</span>' +
+       '<p style="margin-top:12px">Escala: 0–39 Inicial · 40–59 En construcción · 60–79 En marcha · 80–100 Escalable. El total pondera cada área por su peso.</p></div></div>';
+  r += '<h3 style="margin-top:22px">Puntaje por área</h3><table class="avoid"><thead><tr><th>Área</th><th>Peso</th><th style="width:45%">Puntaje</th><th>Nivel</th></tr></thead><tbody>' +
+       AREAS.map((a,i) => { const [l,c] = level(scores[i]); return '<tr><td><b>'+(a.k==="A2"?"A":a.k)+'</b> · '+a.n+'</td><td class="mono">'+Math.round(w[i]/ws*100)+'%</td><td><div class="bar"><span style="width:'+Math.max(scores[i],2)+'%;background:'+color(scores[i])+'"></span></div><span class="mono small">'+Math.round(scores[i])+'</span></td><td><span class="pill '+c+'">'+l+'</span></td></tr>'; }).join("") + '</tbody></table>';
+  r += '<h3 style="margin-top:22px">Tus 3 cuellos de botella</h3><p class="small">Ordenados por impacto: peso del área × lo que le falta para llegar a 100.</p>';
+  r += top.map((t,n) => { const s = t.s, rec = s<40 ? t.a.rec.lo : s<70 ? t.a.rec.mid : t.a.rec.hi; return '<div class="avoid" style="border:1px solid rgba(11,15,20,.12);border-left:6px solid #C6F432;border-radius:12px;padding:14px 16px;margin-top:10px"><b>'+(n+1)+'. '+t.a.n+'</b> <span class="mono small">'+Math.round(s)+'/100</span><div style="margin-top:4px">'+rec+'</div></div>'; }).join("");
+  r += '<h3 style="margin-top:22px">Próximo paso en Escala</h3><p>En la primera sesión 1:1 revisamos este diagnóstico y fijamos 3 metas para las 8 semanas. Guarda este PDF: es tu línea base para medir el avance.</p>';
+  r += E.reportFoot();
+  document.getElementById("report").innerHTML = r;
+  document.getElementById("result").style.display = "block";
+  document.getElementById("result").scrollIntoView({ behavior:"smooth" });
+  document.getElementById("pdfBtn").onclick = () => E.pdf(document.getElementById("report"), "diagnostico-escala-" + E.slug(emp) + ".pdf");
+});
+}
+</script>
+</body>
+</html>

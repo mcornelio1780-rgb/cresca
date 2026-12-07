@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin Escala · Cresca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/escala.css">
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabs button{font:inherit;font-weight:700;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer;min-height:42px}
+.tabs button.on{background:var(--lima);color:var(--noche);border-color:var(--lima)}
+.pane{display:none}.pane.on{display:block}
+td input{padding:7px 9px;font-size:14px}
+.sw{width:44px;height:24px;appearance:none;background:var(--line);border-radius:999px;position:relative;cursor:pointer;border:0;padding:0}
+.sw:checked{background:var(--lima)}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.sw:checked::after{left:23px}
+.cred{white-space:pre-wrap;font-family:"JetBrains Mono",monospace;font-size:13px;background:rgba(198,244,50,.1);border:1px solid var(--lima);border-radius:12px;padding:12px;margin-top:10px}
+.status{font-size:14px;margin-top:8px;min-height:20px}
+.embed .topbar,.embed #intro{display:none}.embed main.wrap{padding-top:6px!important}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");</script>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html"><span id="logo"></span><span class="wordmark">cresca</span><span class="sub">Escala · Admin</span></a>
+  <nav class="topnav"><a class="btn" href="portal.html">Ver portal</a><button class="theme" id="themeBtn" aria-label="Tema">◐</button></nav>
+</div></header>
+<main class="wrap" style="padding:30px 22px 80px">
+  <div id="intro"><h1>Administrar Escala</h1>
+  <p class="lead">Registra empresas, activa sesiones y publica enlaces. Los cambios se guardan en <span class="mono">escala/escala.json</span> del repositorio y Vercel los publica en 1 o 2 minutos.</p></div>
+
+  <div class="card" style="margin-top:18px">
+    <div class="grid g4">
+      <div><label for="repo">Repositorio</label><input id="repo" value="mcornelio1780-rgb/cresca"></div>
+      <div><label for="branch">Rama</label><input id="branch" value="main"></div>
+      <div style="grid-column:span 2"><label for="token">Token de GitHub (el mismo del panel: Contents · Read and write)</label><input id="token" type="password" placeholder="github_pat_…"></div>
+    </div>
+    <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:600"><input type="checkbox" id="remember" style="width:auto"> Recordar el token en este navegador</label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn btn-lima" id="loadBtn">Cargar datos</button>
+      <button class="btn" id="saveBtn" disabled>Guardar y publicar</button>
+      <button class="btn" id="dlBtn" disabled>Descargar escala.json</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div id="ui" style="display:none">
+    <div class="tabs"><button data-t="emp" class="on">Empresas</button><button data-t="ses">Sesiones</button><button data-t="gen">General</button></div>
+
+    <div class="pane on" id="p-emp">
+      <div class="card">
+        <h3>Registrar empresa</h3>
+        <div class="grid g4" style="margin-top:10px">
+          <div><label for="nEmp">Nombre de la empresa</label><input id="nEmp" placeholder="Inversiones Andinas SAC"></div>
+          <div><label for="nUser">Usuario</label><input id="nUser" placeholder="andinas"></div>
+          <div><label for="nPass">Contraseña</label><input id="nPass" placeholder="Se genera sola si la dejas vacía"></div>
+          <div style="display:flex;align-items:flex-end"><button class="btn btn-lima" id="addEmp">Registrar</button></div>
+        </div>
+        <div id="credBox"></div>
+      </div>
+      <div class="card scroll" style="margin-top:14px"><table><thead><tr><th>Empresa</th><th>Usuario</th><th>Activa</th><th>Acciones</th></tr></thead><tbody id="empRows"></tbody></table></div>
+    </div>
+
+    <div class="pane" id="p-ses">
+      <p class="hint">Por cada sesión: activa el interruptor el día del taller, pega el enlace de Zoom (o Meet) en «Enlace de Zoom» y, cuando tengas la grabación, el enlace de YouTube en «Grabación». Sube los videos a YouTube como <b>No listado</b>: solo los ve quien tiene el enlace. En «Materiales» va un título y un enlace por línea, separados por «|».</p>
+      <div class="card scroll" style="margin-top:10px"><table><thead><tr><th>Activa</th><th>Fecha</th><th>Sesión</th><th>Enlace de Zoom</th><th>Grabación</th><th>Materiales (Título | URL, uno por línea)</th></tr></thead><tbody id="sesRows"></tbody></table></div>
+    </div>
+
+    <div class="pane" id="p-gen">
+      <div class="card grid g2">
+        <div><label for="gCoh">Cohorte</label><input id="gCoh"></div>
+        <div><label for="gWa">WhatsApp de soporte</label><input id="gWa"></div>
+        <div style="grid-column:1/-1"><label for="gAnu">Anuncio del portal</label><textarea id="gAnu"></textarea></div>
+        <div><label for="gLc">Código de Limly</label><input id="gLc"></div>
+        <div><label for="gLu">Enlace de Limly</label><input id="gLu"></div>
+        <label style="grid-column:1/-1;display:flex;gap:10px;align-items:center;font-weight:700"><input class="sw" type="checkbox" id="gCert"> Certificados disponibles para descargar (activa al cerrar el programa: quita la marca «Vista previa»)</label>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="assets/escala.js"></script>
+<script>
+{
+const E = ESCALA; document.getElementById("logo").innerHTML = E.logo(); document.querySelector("#logo svg").style.cssText = "width:28px;height:28px"; E.theme();
+const $ = id => document.getElementById(id);
+let D = null, SHA = null;
+try { const t = localStorage.getItem("escala_admin_token"); if (t) { $("token").value = t; $("remember").checked = true; } } catch(e) {}
+let FROM_PANEL = false;
+try { const g = JSON.parse(localStorage.getItem("cresca-gh") || "{}"); if (g.token && !$("token").value) { $("token").value = g.token; FROM_PANEL = true; if (g.owner && g.repo) $("repo").value = g.owner + "/" + g.repo; if (g.branch) $("branch").value = g.branch; } } catch(e) {}
+const status = (m, bad) => { $("status").textContent = m; $("status").style.color = bad ? "var(--naranja)" : "var(--acc)"; };
+const api = () => "https://api.github.com/repos/" + $("repo").value.trim() + "/contents/escala/escala.json";
+const hdr = () => ({ Authorization: "Bearer " + $("token").value.trim(), Accept: "application/vnd.github+json" });
+const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")), c => c.charCodeAt(0)));
+const b64e = s => { const b = new TextEncoder().encode(s); let r = ""; b.forEach(x => r += String.fromCharCode(x)); return btoa(r); };
+async function sha(t){ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join(""); }
+const rnd = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return [...a].map(x => x.toString(16).padStart(2,"0")).join(""); };
+function genPass(){ const w = "abcdefghjkmnpqrstuvwxyz23456789"; const a = new Uint8Array(10); crypto.getRandomValues(a); return "esc-" + [...a].map(x => w[x % w.length]).join(""); }
+
+$("loadBtn").addEventListener("click", async () => {
+  try {
+    if ($("remember").checked) localStorage.setItem("escala_admin_token", $("token").value.trim()); else localStorage.removeItem("escala_admin_token");
+  } catch(e) {}
+  status("Cargando…");
+  try {
+    if ($("token").value.trim()) {
+      const r = await fetch(api() + "?ref=" + encodeURIComponent($("branch").value.trim()) + "&t=" + Date.now(), { headers: hdr(), cache:"no-store" });
+      if (r.status === 404) throw new Error("No existe escala/escala.json en el repositorio. Súbelo primero (viene en la carpeta escala).");
+      if (r.status === 401 || r.status === 403) throw new Error("El token no tiene permiso (revisa Contents: Read and write en este repositorio).");
+      if (!r.ok) throw new Error("GitHub respondió " + r.status);
+      const j = await r.json(); SHA = j.sha; D = JSON.parse(b64d(j.content));
+      status("Datos cargados desde GitHub.");
+      $("saveBtn").disabled = false;
+    } else {
+      const r = await fetch("escala.json?v=" + Date.now(), { cache:"no-store" }); D = await r.json(); SHA = null;
+      status("Modo sin token: puedes editar y descargar escala.json, pero no publicar.", true);
+    }
+    $("dlBtn").disabled = false; $("ui").style.display = "block"; draw();
+  } catch (e) { status(e.message, true); }
+});
+
+function draw(){
+  $("empRows").innerHTML = D.empresas.map((c,i) => '<tr><td>' + E.esc(c.empresa) + (c.demo ? ' <span class="chip">Demo</span>' : '') + '</td><td class="mono">' + E.esc(c.usuario) + '</td><td><input class="sw" type="checkbox" data-ea="' + i + '"' + (c.activa !== false ? " checked" : "") + ' aria-label="Activa"></td><td style="white-space:nowrap"><button class="btn" data-reset="' + i + '">Nueva contraseña</button> <button class="btn" data-del="' + i + '" style="color:var(--naranja)">Borrar</button></td></tr>').join("") || '<tr><td colspan="4" class="small">Aún no hay empresas.</td></tr>';
+  $("sesRows").innerHTML = D.sesiones.map((s,i) => '<tr><td><input class="sw" type="checkbox" data-sa="' + i + '"' + (s.activa ? " checked" : "") + ' aria-label="Activa"></td><td class="mono" style="white-space:nowrap">' + s.fecha + '</td><td style="min-width:220px"><span class="chip">' + E.esc(s.tipo) + '</span> ' + E.esc(s.titulo) + '</td><td><input data-sz="' + i + '" value="' + E.esc(s.zoom || "") + '" placeholder="https://zoom.us/j/…"></td><td><input data-sg="' + i + '" value="' + E.esc(s.grabacion || "") + '" placeholder="https://…"></td><td style="min-width:260px"><textarea data-sm="' + i + '" style="min-height:60px;font-size:13px">' + E.esc((s.materiales || []).map(m => m.t + " | " + m.url).join("\n")) + '</textarea></td></tr>').join("");
+  $("gCoh").value = D.cohorte || ""; $("gWa").value = D.soporteWhatsapp || ""; $("gAnu").value = D.anuncio || "";
+  D.limly = D.limly || {}; $("gLc").value = D.limly.codigo || ""; $("gLu").value = D.limly.url || ""; $("gCert").checked = D.certificados === true;
+}
+document.querySelector(".tabs").addEventListener("click", e => { const t = e.target.dataset.t; if (!t) return; document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t)); document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "p-" + t)); });
+
+function credMsg(c, pass){
+  return "Hola 👋 Bienvenida a Escala.\nEstos son los accesos de " + c.empresa + " al portal del programa:\n\n🔗 cresca-ventures.vercel.app/escala/portal.html\n👤 Usuario: " + c.usuario + "\n🔑 Contraseña: " + pass + "\n\nAhí vas a encontrar las sesiones, grabaciones, herramientas y materiales. ¡Nos vemos en la primera sesión!";
+}
+function showCred(c, pass){
+  const m = credMsg(c, pass);
+  $("credBox").innerHTML = '<div class="cred">' + E.esc(m) + '</div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="cpCred">Copiar mensaje</button><span class="small" style="align-self:center">La contraseña solo se muestra ahora. Guarda los cambios para que funcione.</span></div>';
+  $("cpCred").onclick = () => E.copy(m);
+}
+$("addEmp").addEventListener("click", async () => {
+  const emp = $("nEmp").value.trim(); let u = $("nUser").value.trim().toLowerCase() || E.slug(emp).slice(0,20); const pass = $("nPass").value.trim() || genPass();
+  if (!emp) { E.toast("Escribe el nombre de la empresa"); return; }
+  if (!/^[a-z0-9._-]{3,30}$/.test(u)) { E.toast("Usuario: 3 a 30 letras, números, punto o guion"); return; }
+  if (D.empresas.some(c => c.usuario.toLowerCase() === u)) { E.toast("Ese usuario ya existe"); return; }
+  if (pass.length < 8) { E.toast("La contraseña debe tener al menos 8 caracteres"); return; }
+  const salt = rnd(8); const c = { usuario:u, empresa:emp, salt, hash: await sha(salt + pass), activa:true, creada: new Date().toISOString().slice(0,10) };
+  D.empresas.push(c); ["nEmp","nUser","nPass"].forEach(id => $(id).value = ""); draw(); showCred(c, pass); status("Empresa agregada. Falta «Guardar y publicar».", true);
+});
+document.addEventListener("click", async e => {
+  const t = e.target;
+  if (t.dataset.del != null) { if (!confirmInline(t)) return; D.empresas.splice(Number(t.dataset.del),1); draw(); status("Empresa borrada. Falta «Guardar y publicar».", true); }
+  if (t.dataset.reset != null) { const c = D.empresas[Number(t.dataset.reset)], pass = genPass(); c.salt = rnd(8); c.hash = await sha(c.salt + pass); showCred(c, pass); window.scrollTo({ top:0, behavior:"smooth" }); status("Contraseña cambiada. Falta «Guardar y publicar».", true); }
+});
+function confirmInline(btn){ if (btn.dataset.sure) return true; btn.dataset.sure = "1"; btn.textContent = "¿Seguro? Clic otra vez"; setTimeout(() => { delete btn.dataset.sure; btn.textContent = "Borrar"; }, 3000); return false; }
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.ea != null) D.empresas[t.dataset.ea].activa = t.checked;
+  if (t.dataset.sa != null) D.sesiones[t.dataset.sa].activa = t.checked;
+  if (t.id === "gCert") D.certificados = t.checked;
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.sz != null) D.sesiones[t.dataset.sz].zoom = t.value.trim();
+  if (t.dataset.sg != null) D.sesiones[t.dataset.sg].grabacion = t.value.trim();
+  if (t.dataset.sm != null) D.sesiones[t.dataset.sm].materiales = t.value.split("\n").map(l => l.split("|")).filter(p => p.length >= 2 && p[1].trim()).map(p => ({ t: p[0].trim(), url: p.slice(1).join("|").trim() }));
+  if (["gCoh","gWa","gAnu","gLc","gLu"].includes(t.id)) { D.cohorte = $("gCoh").value; D.soporteWhatsapp = $("gWa").value.replace(/\D/g,""); D.anuncio = $("gAnu").value; D.limly.codigo = $("gLc").value.trim(); D.limly.url = $("gLu").value.trim(); }
+});
+$("saveBtn").addEventListener("click", async () => {
+  status("Guardando…");
+  try {
+    const body = { message: "Escala: actualizar escala.json desde el admin", content: b64e(JSON.stringify(D, null, 2) + "\n"), branch: $("branch").value.trim() };
+    if (SHA) body.sha = SHA;
+    const r = await fetch(api(), { method:"PUT", headers: { ...hdr(), "Content-Type":"application/json" }, body: JSON.stringify(body) });
+    if (r.status === 409) throw new Error("Alguien guardó antes que tú. Pulsa «Cargar datos» y vuelve a hacer el cambio.");
+    if (!r.ok) throw new Error("GitHub respondió " + r.status + ". Revisa el token.");
+    const j = await r.json(); SHA = j.content.sha; status("Guardado. Vercel lo publica en 1 o 2 minutos.");
+  } catch (e) { status(e.message, true); }
+});
+if (FROM_PANEL || /[?&]embed=1/.test(location.search)) { if (FROM_PANEL) status("Usando el token de GitHub del panel de Cresca."); setTimeout(() => $("loadBtn").click(), 50); }
+$("dlBtn").addEventListener("click", () => E.download("escala.json", JSON.stringify(D, null, 2) + "\n", "application/json"));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+/* Escala by Cresca · estilos compartidos (marca Cresca: Noche, Papel, Lima; Manrope, JetBrains Mono, Bricolage solo para el wordmark) */
+:root{
+  --noche:#0B0F14; --papel:#F4F2EC; --lima:#C6F432; --lima-txt:#3F5600;
+  --azul:#5B7CFF; --naranja:#FF7A45; --violeta:#9B7BFF; --turquesa:#2BC4B6;
+  --bg:var(--noche); --fg:var(--papel); --muted:rgba(244,242,236,.68); --line:rgba(244,242,236,.13);
+  --card:rgba(244,242,236,.045); --acc:var(--lima); --block:var(--papel); --radius:18px;
+}
+[data-theme="light"]{--bg:var(--papel);--fg:var(--noche);--muted:rgba(11,15,20,.66);--line:rgba(11,15,20,.13);--card:#fff;--acc:var(--lima-txt);--block:var(--noche)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--acc)}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.1}
+h1{font-size:clamp(32px,5vw,56px)}h2{font-size:clamp(26px,3.6vw,40px);margin:8px 0 14px}h3{font-size:19px;margin-bottom:6px}
+.lead{font-size:clamp(17px,1.9vw,19px);color:var(--muted);max-width:760px}
+.muted{color:var(--muted)}.small{font-size:13.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;font-size:15px;padding:12px 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;text-decoration:none;min-height:44px;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-lima{background:var(--lima);color:var(--noche);border-color:var(--lima)}
+.btn-wa{background:#25D366;color:#0B0F14;border-color:#25D366}
+.chip{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+select option{color:#0B0F14}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var(--lima);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"JetBrains Mono",monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.scroll{overflow-x:auto}
+
+/* barra superior de herramientas */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:28px;height:28px;flex:none}
+.wordmark{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:24px;letter-spacing:-.03em}
+.brand .sub{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);border-left:1px solid var(--line);padding-left:10px}
+.topnav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.theme{background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;width:40px;height:40px;cursor:pointer}
+main.tool{padding:34px 0 70px}
+
+/* informe imprimible / PDF (siempre claro) */
+.report{background:#fff;color:#0B0F14;border-radius:16px;padding:34px;border:1px solid rgba(11,15,20,.1)}
+.report .rhead{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #C6F432;padding-bottom:14px;margin-bottom:20px;gap:12px}
+.report .rorg{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:12.5px;background:#F4F2EC;border-radius:8px;padding:8px 12px;margin:-8px 0 18px}
+.backbtn{padding:9px 16px;min-height:40px;font-size:14px}
+.report .rbrand{display:flex;align-items:center;gap:10px}
+.report .rbrand svg{width:30px;height:30px}
+.report .rtitle{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px}
+.report .powered{font-family:"JetBrains Mono",monospace;font-size:11px;color:#3F5600}
+.report h2{font-size:24px;margin:4px 0 10px;color:#0B0F14}
+.report h3{color:#0B0F14}
+.report .small,.report .muted{color:rgba(11,15,20,.62)}
+.report th{color:rgba(11,15,20,.6)}
+.report th,.report td{border-color:rgba(11,15,20,.12)}
+.report .rfoot{margin-top:22px;padding-top:12px;border-top:1px solid rgba(11,15,20,.12);font-size:11px;color:rgba(11,15,20,.55);display:flex;justify-content:space-between;gap:10px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.p-hi{background:#C6F432;color:#0B0F14}.p-mid{background:#FFE2C2;color:#7a3400}.p-lo{background:#FFD3C7;color:#8a1d00}
+.bar{height:12px;border-radius:999px;background:rgba(11,15,20,.08);overflow:hidden}
+.bar>span{display:block;height:100%;border-radius:999px}
+@media print{
+  body{background:#fff}
+  .topbar,.no-print{display:none!important}
+  .report{border:0;padding:0}
+  main.tool{padding:0}
+}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--lima);color:var(--noche);font-weight:800;padding:12px 18px;border-radius:999px;display:none;z-index:99}
+.toast.show{display:block}
